@@ -1,0 +1,11 @@
+{
+  "name": "empoderarsv-website",
+  "private": true,
+  "description": "Static site plus the contact form function (api/contact.js)",
+  "dependencies": {
+    "nodemailer": "10.0.9"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

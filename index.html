@@ -348,6 +348,9 @@
           </div>
         </div>
         <div class="form-group"><label><span id="t-lbl_explica">Explique brevemente quién es y qué necesita *</span></label><textarea name="mensaje" placeholder="Cuéntenos sobre usted y su propuesta..." data-ph-es="Cuéntenos sobre usted y su propuesta..." data-ph-en="Tell us about yourself and your proposal..." required></textarea></div>
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+          <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
         <div class="form-group">
           <div class="check-group">
             <input type="checkbox" id="f-consent" name="consent" value="yes" required aria-required="true" aria-describedby="err-consent">
@@ -356,6 +359,7 @@
           <span class="field-error" id="err-consent" role="alert"><span id="t-err_consent">Debe aceptar el aviso de privacidad.</span></span>
         </div>
         <button type="submit" class="btn-submit"><span id="t-btn_submit">Enviar solicitud →</span></button>
+        <span class="field-error" id="err-send" role="alert"><span id="t-err_send">No se pudo enviar su solicitud. Inténtelo de nuevo o escríbanos a hola@empoderarsv.com.</span></span>
       </form>
     </div>
   </div>
@@ -408,10 +412,8 @@
     if (consentBox.checked) consentError.classList.remove('show');
   });
 
-  /* Everything the form sends, including evidence of consent with date and time. */
+  /* Everything the form sends. The server adds the dated consent record to the email. */
   function buildSubmission(form) {
-    const now = new Date();
-    const stamp = now.toLocaleString('es-SV', { timeZone: 'America/El_Salvador', dateStyle: 'long', timeStyle: 'medium' });
     const motivo = form.querySelector('input[name="motivo"]:checked');
     return {
       nombre: form.elements.nombre.value,
@@ -419,24 +421,41 @@
       telefono: form.elements.telefono.value,
       motivo: motivo ? motivo.value : '',
       mensaje: form.elements.mensaje.value,
-      idioma: document.documentElement.lang,
-      consentimiento: 'Sí, aceptó el aviso de privacidad (https://www.empoderarsv.com/privacidad/) el ' + stamp + ' (hora de El Salvador), ' + now.toISOString()
+      idioma: document.documentElement.lang === 'en' ? 'en' : 'es',
+      consent: form.elements.consent.checked ? form.elements.consent.value : '',
+      website: form.elements.website.value
     };
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    const form = e.target;
     if (!consentBox.checked) {
       consentError.classList.add('show');
       consentBox.focus();
       return;
     }
-    const submission = buildSubmission(e.target);
-    /* Sending is not connected yet: when it is, send `submission` from here. */
-    const btn = e.target.querySelector('.btn-submit');
-    btn.textContent = 'Enviado ✓';
-    btn.style.background = 'var(--brown-mid)';
+    const btn = form.querySelector('.btn-submit');
+    const sendError = document.getElementById('err-send');
+    const idx = document.documentElement.lang === 'en' ? 1 : 0;
+    sendError.classList.remove('show');
     btn.disabled = true;
+    btn.textContent = _T.btn_sending[idx];
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(buildSubmission(form))
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      form.reset();
+      btn.textContent = _T.btn_sent[idx];
+      btn.style.background = 'var(--brown-mid)';
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerHTML = '<span id="t-btn_submit">' + _T.btn_submit[idx] + '</span>';
+      sendError.classList.add('show');
+    }
   }
 </script>
 <script>
@@ -566,6 +585,9 @@ const _T = {
   'footer_privacy':  ['Aviso de privacidad', 'Privacy notice'],
   'lbl_consent':     ['He leído el <a href="/privacidad/" target="_blank" rel="noopener">aviso de privacidad</a> y autorizo a EmpoderarSV a usar mis datos para responder a esta solicitud.', 'I have read the <a href="/privacidad/" target="_blank" rel="noopener">privacy notice</a> and allow EmpoderarSV to use my data to respond to this request.'],
   'err_consent':     ['Debe aceptar el aviso de privacidad.', 'You must accept the privacy notice.'],
+  'btn_sending':     ['Enviando…', 'Sending…'],
+  'btn_sent':        ['Enviado ✓', 'Sent ✓'],
+  'err_send':        ['No se pudo enviar su solicitud. Inténtelo de nuevo o escríbanos a hola@empoderarsv.com.', 'Your request could not be sent. Please try again or write to us at hola@empoderarsv.com.'],
   'footer_copy':     ['© 2026 EmpoderarSV. Todos los derechos reservados.', '© 2026 EmpoderarSV. All rights reserved.'],
 };
 
