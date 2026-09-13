@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Aviso de privacidad de EmpoderarSV: qué datos recogemos, para qué los usamos y cómo ejercer sus derechos.">
+<title>Aviso de privacidad | EmpoderarSV</title>
+<link rel="icon" type="image/png" href="/favicon empoderar.png">
+<link rel="preload" href="/fonts/montserrat-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Montserrat, self-hosted */
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/montserrat-latin-ext-italic.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/montserrat-latin-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/montserrat-latin-ext-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/montserrat-latin-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Shell and typography: copied from the homepage stylesheet */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --cream: #F4EFE6; --cream-dark: #EDE6D8; --cream-light: #FAF7F2; --brown-dark: #2C1F14; --brown-mid: #5C4A35; --brown-light: #8C7A65; --brown-muted: #B8A898; --white: #FDFAF5; --bitcoin: #F7931A; --serif: 'Montserrat', sans-serif; --sans: 'Montserrat', sans-serif; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--brown-dark); font-family: var(--sans); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+nav { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; align-items: center; padding: 6px; background: rgba(236,230,220,0.72); backdrop-filter: blur(24px) saturate(1.5); -webkit-backdrop-filter: blur(24px) saturate(1.5); border: 1px solid rgba(255,255,255,0.55); border-radius: 50px; box-shadow: 0 2px 16px rgba(44,31,20,0.07); transition: background 0.3s, box-shadow 0.3s, top 0.3s; }
+nav.scrolled { background: rgba(236,230,220,0.92); box-shadow: 0 4px 24px rgba(44,31,20,0.11); top: 18px; }
+.nav-links { display: flex; align-items: center; gap: 2px; }
+.nav-links a { position: relative; z-index: 110; font-family: var(--sans); font-size: 15px; font-weight: 400; color: var(--brown-light); text-decoration: none; padding: 9px 20px; border-radius: 50px; transition: color 0.2s, background 0.18s; white-space: nowrap; }
+.nav-links a:hover { color: var(--brown-dark); }
+.nav-links a.active { color: var(--brown-dark); font-weight: 500; background: rgba(255,255,255,0.88); box-shadow: 0 1px 6px rgba(44,31,20,0.10); }
+section { padding: 100px 48px; }
+.section-gap { height: 48px; }
+.section-label { display: inline-block; background: rgba(140,122,101,0.12); border: 1px solid rgba(140,122,101,0.2); padding: 5px 14px; border-radius: 50px; font-size: 12px; font-weight: 500; color: var(--brown-mid); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 24px; }
+.section-title { font-family: var(--serif); font-size: clamp(34px, 4.5vw, 56px); font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; color: var(--brown-dark); margin-bottom: 20px; }
+.section-title em { font-style: italic; font-weight: 600; color: var(--brown-mid); }
+.section-body { font-size: 17px; color: var(--brown-light); line-height: 1.7; max-width: 580px; }
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+#privacidad { background: var(--white); border-radius: 32px; margin: 0 24px; }
+.contact-info { display: flex; flex-direction: column; gap: 32px; }
+.contact-info-item h4, .contact-info-item h2 { font-family: var(--serif); font-size: 18px; margin-bottom: 8px; }
+.contact-info-item p { font-size: 15px; color: var(--brown-light); }
+.contact-info-item a { color: var(--brown-dark); font-weight: 500; text-decoration: none; }
+footer { padding: 60px 48px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; }
+.footer-tagline { font-size: 14px; color: var(--brown-light); }
+.footer-links { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+.footer-links a { font-size: 13px; color: var(--brown-muted); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--brown-dark); }
+.footer-divider { width: 100%; height: 1px; background: rgba(140,122,101,0.15); margin: 12px 0; }
+.footer-bottom { font-size: 13px; color: var(--brown-muted); }
+.site-logo { display: inline-block; text-decoration: none; padding: 0; transition: opacity 0.3s; }
+.site-logo:hover { opacity: 0.8; }
+.site-logo img { height: 48px; width: auto; filter: brightness(0) saturate(100%) invert(12%) sepia(15%) saturate(600%) hue-rotate(5deg); }
+.top-bar { display: flex; justify-content: space-between; align-items: center; padding: 24px 32px 0; position: relative; z-index: 10; }
+.lang-toggle { display: inline-flex; align-items: center; background: rgba(236,230,220,0.72); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.55); border-radius: 50px; padding: 4px; gap: 2px; box-shadow: 0 2px 16px rgba(44,31,20,0.07); }
+.lang-toggle button { font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--brown-light); background: transparent; border: none; padding: 7px 14px; border-radius: 50px; cursor: pointer; transition: color 0.2s, background 0.18s; letter-spacing: 0.03em; }
+.lang-toggle button.active { color: var(--brown-dark); background: rgba(255,255,255,0.88); box-shadow: 0 1px 6px rgba(44,31,20,0.10); }
+@media (max-width: 900px) {
+  nav.scrolled { top: auto !important; box-shadow: 0 2px 16px rgba(44,31,20,0.07); }
+  section { padding: 56px 16px; }
+  #privacidad { margin: 0 10px; border-radius: 20px; }
+  .top-bar { padding: 14px 16px 0; }
+  .site-logo img { height: 32px; }
+  .lang-toggle button { font-size: 12px; padding: 6px 12px; }
+  nav {
+    position: sticky !important;
+    top: 10px !important;
+    left: auto !important;
+    transform: none !important;
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    margin: 10px auto 0;
+    padding: 4px;
+    overflow: hidden;
+    z-index: 100;
+  }
+  .nav-links { gap: 0; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { font-size: 12px; padding: 9px 11px; white-space: nowrap; }
+  .section-title { font-size: clamp(26px, 6vw, 38px); }
+  footer { padding: 36px 16px 80px; }
+  .footer-links { gap: 14px; flex-wrap: wrap; }
+  .footer-links a { font-size: 12px; }
+  .lang-toggle button { font-size: 12px; padding: 6px 11px; }
+}
+
+/* Privacy notice content, using the contact-info block for each section */
+.privacy-content { max-width: 1100px; margin: 0 auto; }
+.privacy-content .contact-info-item p { max-width: 580px; }
+.privacy-content .contact-info-item p + p { margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+<a href="/" class="site-logo"><img src="/favicon empoderar.png" alt="EmpoderarSV"></a>
+<div class="lang-toggle" id="langToggle"><button id="btnES" class="active" onclick="setLang('es')">ESP</button><button id="btnEN" onclick="setLang('en')">ENG</button></div>
+</div>
+
+<nav id="navbar">
+  <div class="nav-links">
+    <a href="/#nosotros"><span id="t-nav_nosotros">Nosotros</span></a>
+    <a href="/#inversiones"><span id="t-nav_inversiones">Inversiones</span></a>
+    <a href="/#prensa"><span id="t-nav_prensa">Prensa</span></a>
+    <a href="/#bitcoin"><span id="t-nav_bitcoin">Bitcoin</span></a>
+    <a href="/#contacto"><span id="t-nav_contacto">Contacto</span></a>
+    <a href="/transportation/"><span id="t-nav_transport">Transporte</span></a>
+  </div>
+</nav>
+
+<div class="section-gap"></div>
+
+<section id="privacidad" aria-labelledby="privacy-title">
+  <div class="privacy-content">
+    <div class="reveal">
+      <div class="section-label"><span id="t-pv_label">Legal</span></div>
+      <h1 class="section-title" id="privacy-title"><span id="t-pv_title">Aviso de privacidad</span></h1>
+      <p class="section-body" style="margin-bottom:48px;"><span id="t-pv_updated">Última actualización: 13 de septiembre de 2026</span></p>
+      <div class="contact-info">
+        <div class="contact-info-item"><h2><span id="t-pv_resp_h">¿Quién es responsable de sus datos?</span></h2><p><span id="t-pv_resp_p1">El responsable del tratamiento de sus datos personales es [RAZÓN SOCIAL], NIT [NIT], con domicilio en [DIRECCIÓN], San Salvador, El Salvador, que opera bajo el nombre EmpoderarSV. Para cualquier asunto sobre sus datos, escríbanos a <a href="mailto:hola@empoderarsv.com">hola@empoderarsv.com</a>.</span></p></div>
+        <div class="contact-info-item"><h2><span id="t-pv_data_h">¿Qué datos recogemos?</span></h2><p><span id="t-pv_data_p1">Solo los que usted escribe en el formulario de contacto: nombre, correo electrónico, teléfono, el motivo de la reunión y la descripción que nos comparte. No pedimos datos sensibles.</span></p><p><span id="t-pv_data_p2">Este sitio no usa cookies de seguimiento, analítica ni publicidad. Solo guarda en su navegador su preferencia de idioma (ESP o ENG), y ese dato no se nos envía.</span></p></div>
+        <div class="contact-info-item"><h2><span id="t-pv_use_h">¿Para qué los usamos?</span></h2><p><span id="t-pv_use_p1">Para responder a su solicitud de reunión y dar seguimiento a esa conversación. No los usamos para marketing, no los vendemos y no los compartimos con terceros.</span></p></div>
+        <div class="contact-info-item"><h2><span id="t-pv_basis_h">¿Con qué base los usamos?</span></h2><p><span id="t-pv_basis_p1">Con su consentimiento, que usted nos da al marcar la casilla y enviar el formulario. Puede retirarlo en cualquier momento escribiendo a <a href="mailto:hola@empoderarsv.com">hola@empoderarsv.com</a>.</span></p></div>
+        <div class="contact-info-item"><h2><span id="t-pv_recv_h">¿Quién los recibe y dónde se guardan?</span></h2><p><span id="t-pv_recv_p1">Sus datos llegan por correo electrónico a <a href="mailto:hola@empoderarsv.com">hola@empoderarsv.com</a>. Nuestro correo lo gestiona [PROVEEDOR DE CORREO] y el sitio está alojado en Vercel, que registra datos técnicos de las visitas, como la dirección IP, para que el sitio funcione. Ambos tienen servidores fuera de El Salvador, principalmente en Estados Unidos, con sus propias medidas de seguridad y condiciones. Dentro de EmpoderarSV, solo tienen acceso las personas que atienden las solicitudes de reunión.</span></p><p><span id="t-pv_recv_p2">En la página de inicio, la foto de la nota de prensa se carga desde el servidor de Diario El Salvador, que recibe su dirección IP como ocurre con cualquier imagen externa. EmpoderarSV no recibe ese dato.</span></p></div>
+        <div class="contact-info-item"><h2><span id="t-pv_keep_h">¿Cuánto tiempo los guardamos?</span></h2><p><span id="t-pv_keep_p1">Hasta 12 meses después de nuestra última comunicación, salvo que la relación continúe o que una obligación legal nos exija guardarlos por más tiempo. Después, los eliminamos.</span></p></div>
+        <div class="contact-info-item"><h2><span id="t-pv_sec_h">¿Cómo los protegemos?</span></h2><p><span id="t-pv_sec_p1">El formulario funciona sobre una conexión cifrada (HTTPS), el buzón de correo tiene autenticación de dos factores y el acceso está restringido. Si un incidente de seguridad afecta sus datos, se lo notificaremos a usted y a la Agencia de Ciberseguridad del Estado dentro del plazo legal.</span></p></div>
+        <div class="contact-info-item"><h2><span id="t-pv_rights_h">¿Qué derechos tiene?</span></h2><p><span id="t-pv_rights_p1">Puede ejercer, en cualquier momento y de forma gratuita, sus derechos de acceso, rectificación, cancelación, oposición, portabilidad, olvido y limitación (ARCO POL).</span></p><p><span id="t-pv_rights_p2">Para hacerlo, escríbanos a <a href="mailto:hola@empoderarsv.com">hola@empoderarsv.com</a> indicando qué derecho quiere ejercer y un medio para verificar su identidad. Le responderemos en un plazo máximo de 20 días hábiles. Si no queda satisfecho, puede acudir a la Agencia de Ciberseguridad del Estado (ACE).</span></p></div>
+        <div class="contact-info-item"><h2><span id="t-pv_changes_h">Cambios a este aviso</span></h2><p><span id="t-pv_changes_p1">Si cambia la forma en que tratamos sus datos, actualizaremos esta página y su fecha.</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo"><img src="/favicon empoderar.png" alt="EmpoderarSV" style="height:90px;width:auto;filter:brightness(0) saturate(100%) invert(15%) sepia(15%) saturate(600%) hue-rotate(5deg) brightness(0.4);opacity:0.85;"></div>
+  <div class="footer-tagline"><span id="t-footer_tag">Empoderar el crecimiento salvadoreño a través de la innovación, Bitcoin e Impacto comunitario.</span></div>
+  <div class="footer-links">
+    <a href="/#nosotros"><span id="t-footer_nosotros">Nosotros</span></a>
+    <a href="/#inversiones"><span id="t-footer_inv">Inversiones</span></a>
+    <a href="/#prensa"><span id="t-footer_press">Prensa</span></a>
+    <a href="/#bitcoin"><span id="t-footer_btc">Bitcoin</span></a>
+    <a href="/#comunidad"><span id="t-footer_com">Comunidad</span></a>
+    <a href="/#contacto"><span id="t-footer_cont">Contacto</span></a>
+    <a href="/privacidad/"><span id="t-footer_privacy">Aviso de privacidad</span></a>
+    <a href="mailto:hola@empoderarsv.com">hola@empoderarsv.com</a>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom"><span id="t-footer_copy">© 2026 EmpoderarSV. Todos los derechos reservados.</span></div>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.innerWidth > 900 && window.scrollY > 40);
+  });
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('visible'), i * 80); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+const _T = {
+  'pv_label': ['Legal', 'Legal'],
+  'pv_title': ['Aviso de privacidad', 'Privacy notice'],
+  'pv_updated': ['Última actualización: 13 de septiembre de 2026', 'Last updated: September 13, 2026'],
+  'pv_resp_h': ['¿Quién es responsable de sus datos?', 'Who is responsible for your data?'],
+  'pv_resp_p1': ['El responsable del tratamiento de sus datos personales es [RAZÓN SOCIAL], NIT [NIT], con domicilio en [DIRECCIÓN], San Salvador, El Salvador, que opera bajo el nombre EmpoderarSV. Para cualquier asunto sobre sus datos, escríbanos a <a href="mailto:hola@empoderarsv.com">hola@empoderarsv.com</a>.', 'The party responsible for your personal data is [RAZÓN SOCIAL], NIT [NIT], with its address at [DIRECCIÓN], San Salvador, El Salvador, operating as EmpoderarSV. For anything about your data, write to us at <a href="mailto:hola@empoderarsv.com">hola@empoderarsv.com</a>.'],
+  'pv_data_h': ['¿Qué datos recogemos?', 'What data do we collect?'],
+  'pv_data_p1': ['Solo los que usted escribe en el formulario de contacto: nombre, correo electrónico, teléfono, el motivo de la reunión y la descripción que nos comparte. No pedimos datos sensibles.', 'Only what you enter in the contact form: your name, email, phone number, the reason for the meeting and the description you share with us. We do not ask for sensitive data.'],
+  'pv_data_p2': ['Este sitio no usa cookies de seguimiento, analítica ni publicidad. Solo guarda en su navegador su preferencia de idioma (ESP o ENG), y ese dato no se nos envía.', 'This site uses no tracking, analytics or advertising cookies. It only stores your language preference (ESP or ENG) in your browser, and that is never sent to us.'],
+  'pv_use_h': ['¿Para qué los usamos?', 'What do we use it for?'],
+  'pv_use_p1': ['Para responder a su solicitud de reunión y dar seguimiento a esa conversación. No los usamos para marketing, no los vendemos y no los compartimos con terceros.', 'To respond to your meeting request and follow up on that conversation. We do not use it for marketing, we do not sell it and we do not share it with third parties.'],
+  'pv_basis_h': ['¿Con qué base los usamos?', 'On what basis do we use it?'],
+  'pv_basis_p1': ['Con su consentimiento, que usted nos da al marcar la casilla y enviar el formulario. Puede retirarlo en cualquier momento escribiendo a <a href="mailto:hola@empoderarsv.com">hola@empoderarsv.com</a>.', 'Your consent, which you give by ticking the box and sending the form. You can withdraw it at any time by writing to <a href="mailto:hola@empoderarsv.com">hola@empoderarsv.com</a>.'],
+  'pv_recv_h': ['¿Quién los recibe y dónde se guardan?', 'Who receives it and where is it stored?'],
+  'pv_recv_p1': ['Sus datos llegan por correo electrónico a <a href="mailto:hola@empoderarsv.com">hola@empoderarsv.com</a>. Nuestro correo lo gestiona [PROVEEDOR DE CORREO] y el sitio está alojado en Vercel, que registra datos técnicos de las visitas, como la dirección IP, para que el sitio funcione. Ambos tienen servidores fuera de El Salvador, principalmente en Estados Unidos, con sus propias medidas de seguridad y condiciones. Dentro de EmpoderarSV, solo tienen acceso las personas que atienden las solicitudes de reunión.', 'Your data reaches us by email at <a href="mailto:hola@empoderarsv.com">hola@empoderarsv.com</a>. Our email is handled by [PROVEEDOR DE CORREO] and the site is hosted on Vercel, which records technical visit data, such as IP addresses, to run the site. Both have servers outside El Salvador, mainly in the United States, under their own security measures and terms. Within EmpoderarSV, only the people who handle meeting requests have access.'],
+  'pv_recv_p2': ['En la página de inicio, la foto de la nota de prensa se carga desde el servidor de Diario El Salvador, que recibe su dirección IP como ocurre con cualquier imagen externa. EmpoderarSV no recibe ese dato.', 'On the home page, the press article photo loads from Diario El Salvador\'s server, which receives your IP address as with any external image. EmpoderarSV does not receive that data.'],
+  'pv_keep_h': ['¿Cuánto tiempo los guardamos?', 'How long do we keep it?'],
+  'pv_keep_p1': ['Hasta 12 meses después de nuestra última comunicación, salvo que la relación continúe o que una obligación legal nos exija guardarlos por más tiempo. Después, los eliminamos.', 'Up to 12 months after our last communication, unless the relationship continues or a legal obligation requires us to keep it longer. After that, we delete it.'],
+  'pv_sec_h': ['¿Cómo los protegemos?', 'How do we protect it?'],
+  'pv_sec_p1': ['El formulario funciona sobre una conexión cifrada (HTTPS), el buzón de correo tiene autenticación de dos factores y el acceso está restringido. Si un incidente de seguridad afecta sus datos, se lo notificaremos a usted y a la Agencia de Ciberseguridad del Estado dentro del plazo legal.', 'The form runs over an encrypted connection (HTTPS), the mailbox uses two-factor authentication and access is restricted. If a security incident affects your data, we will notify you and the Agencia de Ciberseguridad del Estado within the legal period.'],
+  'pv_rights_h': ['¿Qué derechos tiene?', 'What are your rights?'],
+  'pv_rights_p1': ['Puede ejercer, en cualquier momento y de forma gratuita, sus derechos de acceso, rectificación, cancelación, oposición, portabilidad, olvido y limitación (ARCO POL).', 'You can exercise your rights of access, rectification, cancellation, opposition, portability, forgetting and limitation (ARCO POL) at any time, free of charge.'],
+  'pv_rights_p2': ['Para hacerlo, escríbanos a <a href="mailto:hola@empoderarsv.com">hola@empoderarsv.com</a> indicando qué derecho quiere ejercer y un medio para verificar su identidad. Le responderemos en un plazo máximo de 20 días hábiles. Si no queda satisfecho, puede acudir a la Agencia de Ciberseguridad del Estado (ACE).', 'To do so, write to <a href="mailto:hola@empoderarsv.com">hola@empoderarsv.com</a> stating the right you want to exercise and a way to verify your identity. We will reply within 20 business days at most. If you are not satisfied, you can go to the Agencia de Ciberseguridad del Estado (ACE).'],
+  'pv_changes_h': ['Cambios a este aviso', 'Changes to this notice'],
+  'pv_changes_p1': ['Si cambia la forma en que tratamos sus datos, actualizaremos esta página y su fecha.', 'If the way we handle your data changes, we will update this page and its date.'],
+  'nav_nosotros': ['Nosotros', 'About Us'],
+  'nav_inversiones': ['Inversiones', 'Investments'],
+  'nav_prensa': ['Prensa', 'Press'],
+  'nav_bitcoin': ['Bitcoin', 'Bitcoin'],
+  'nav_contacto': ['Contacto', 'Contact'],
+  'nav_transport': ['Transporte', 'Transportation'],
+  'footer_press': ['Prensa', 'Press'],
+  'footer_tag': ['Empoderar el crecimiento salvadoreño a través de la innovación, Bitcoin e Impacto comunitario.', 'Empowering Salvadoran growth through innovation, Bitcoin and community impact.'],
+  'footer_nosotros': ['Nosotros', 'About Us'],
+  'footer_inv': ['Inversiones', 'Investments'],
+  'footer_btc': ['Bitcoin', 'Bitcoin'],
+  'footer_com': ['Comunidad', 'Community'],
+  'footer_cont': ['Contacto', 'Contact'],
+  'footer_privacy': ['Aviso de privacidad', 'Privacy notice'],
+  'footer_copy': ['© 2026 EmpoderarSV. Todos los derechos reservados.', '© 2026 EmpoderarSV. All rights reserved.'],
+};
+const _TITLE = ['Aviso de privacidad | EmpoderarSV', 'Privacy notice | EmpoderarSV'];
+
+function setLang(lang) {
+  const idx = lang === 'en' ? 1 : 0;
+  document.documentElement.lang = lang;
+  document.title = _TITLE[idx];
+  localStorage.setItem('esv-lang', lang);
+  document.getElementById('btnES').classList.toggle('active', lang === 'es');
+  document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+  for (const [key, vals] of Object.entries(_T)) {
+    const el = document.getElementById('t-' + key);
+    if (el) el.innerHTML = vals[idx];
+  }
+}
+
+(function() {
+  const saved = localStorage.getItem('esv-lang') || 'es';
+  if (saved === 'en') setLang('en');
+})();
+</script>
+</body>
+</html>

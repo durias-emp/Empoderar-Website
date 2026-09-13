@@ -5,10 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EmpoderarSV</title>
 <link rel="icon" type="image/png" href="favicon empoderar.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-<style> *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; } :root { --cream: #F4EFE6; --cream-dark: #EDE6D8; --cream-light: #FAF7F2; --brown-dark: #2C1F14; --brown-mid: #5C4A35; --brown-light: #8C7A65; --brown-muted: #B8A898; --white: #FDFAF5; --bitcoin: #F7931A; --serif: 'Montserrat', sans-serif; --sans: 'Montserrat', sans-serif; } html { scroll-behavior: smooth; } body { background: var(--cream); color: var(--brown-dark); font-family: var(--sans); font-size: 16px; line-height: 1.6; overflow-x: hidden; } nav { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; align-items: center; padding: 6px; background: rgba(236,230,220,0.72); backdrop-filter: blur(24px) saturate(1.5); -webkit-backdrop-filter: blur(24px) saturate(1.5); border: 1px solid rgba(255,255,255,0.55); border-radius: 50px; box-shadow: 0 2px 16px rgba(44,31,20,0.07); transition: background 0.3s, box-shadow 0.3s, top 0.3s; } nav.scrolled { background: rgba(236,230,220,0.92); box-shadow: 0 4px 24px rgba(44,31,20,0.11); top: 18px; } @media (max-width: 900px) { nav.scrolled { top: auto !important; box-shadow: 0 2px 16px rgba(44,31,20,0.07); } } .nav-links { display: flex; align-items: center; gap: 2px; } .nav-links a { position: relative; z-index: 110; font-family: var(--sans); font-size: 15px; font-weight: 400; color: var(--brown-light); text-decoration: none; padding: 9px 20px; border-radius: 50px; transition: color 0.2s, background 0.18s; white-space: nowrap; } .nav-links a:hover { color: var(--brown-dark); } .nav-links a.active { color: var(--brown-dark); font-weight: 500; background: rgba(255,255,255,0.88); box-shadow: 0 1px 6px rgba(44,31,20,0.10); }
+<link rel="preload" href="/fonts/montserrat-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Montserrat, self-hosted (was Google Fonts) */
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/montserrat-latin-ext-italic.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/montserrat-latin-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/montserrat-latin-ext-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/montserrat-latin-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+ *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; } :root { --cream: #F4EFE6; --cream-dark: #EDE6D8; --cream-light: #FAF7F2; --brown-dark: #2C1F14; --brown-mid: #5C4A35; --brown-light: #8C7A65; --brown-muted: #B8A898; --white: #FDFAF5; --bitcoin: #F7931A; --serif: 'Montserrat', sans-serif; --sans: 'Montserrat', sans-serif; } html { scroll-behavior: smooth; } body { background: var(--cream); color: var(--brown-dark); font-family: var(--sans); font-size: 16px; line-height: 1.6; overflow-x: hidden; } nav { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; align-items: center; padding: 6px; background: rgba(236,230,220,0.72); backdrop-filter: blur(24px) saturate(1.5); -webkit-backdrop-filter: blur(24px) saturate(1.5); border: 1px solid rgba(255,255,255,0.55); border-radius: 50px; box-shadow: 0 2px 16px rgba(44,31,20,0.07); transition: background 0.3s, box-shadow 0.3s, top 0.3s; } nav.scrolled { background: rgba(236,230,220,0.92); box-shadow: 0 4px 24px rgba(44,31,20,0.11); top: 18px; } @media (max-width: 900px) { nav.scrolled { top: auto !important; box-shadow: 0 2px 16px rgba(44,31,20,0.07); } } .nav-links { display: flex; align-items: center; gap: 2px; } .nav-links a { position: relative; z-index: 110; font-family: var(--sans); font-size: 15px; font-weight: 400; color: var(--brown-light); text-decoration: none; padding: 9px 20px; border-radius: 50px; transition: color 0.2s, background 0.18s; white-space: nowrap; } .nav-links a:hover { color: var(--brown-dark); } .nav-links a.active { color: var(--brown-dark); font-weight: 500; background: rgba(255,255,255,0.88); box-shadow: 0 1px 6px rgba(44,31,20,0.10); }
  .hero { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; padding: 100px 48px 60px; } .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(140,122,101,0.12); border: 1px solid rgba(140,122,101,0.2); padding: 6px 16px; border-radius: 50px; font-size: 13px; color: var(--brown-mid); margin-bottom: 20px; animation: fadeUp 0.8s ease both; } .hero-badge span { color: var(--bitcoin); font-weight: 500; } .hero h1 { font-family: var(--serif); font-size: clamp(40px, 7vw, 58px); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; color: var(--brown-dark); max-width: 720px; margin-bottom: 24px; animation: fadeUp 0.8s ease 0.1s both; } .hero h1 em { font-style: italic; font-weight: 600; color: var(--brown-mid); } .hero p { font-size: clamp(13px, 1.8vw, 17px); color: var(--brown-light); max-width: 520px; line-height: 1.65; margin-bottom: 36px; animation: fadeUp 0.8s ease 0.2s both; } .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; animation: fadeUp 0.8s ease 0.3s both; } .btn-primary { background: var(--brown-dark); color: var(--cream-light); padding: 14px 30px; border-radius: 50px; font-family: var(--sans); font-size: 15px; font-weight: 500; text-decoration: none; transition: background 0.2s, transform 0.15s; display: inline-block; } .btn-primary:hover { background: var(--brown-mid); transform: translateY(-2px); } .btn-secondary { background: transparent; color: var(--brown-dark); padding: 14px 30px; border-radius: 50px; font-family: var(--sans); font-size: 15px; text-decoration: none; border: 1px solid rgba(92,74,53,0.3); transition: border-color 0.2s, transform 0.15s, background 0.2s; display: inline-flex; align-items: center; gap: 8px; } .btn-secondary:hover { border-color: var(--brown-mid); background: rgba(92,74,53,0.05); transform: translateY(-2px); } .logo-marquee-wrap { background: var(--cream-dark); border-radius: 24px; margin: 0 24px; padding: 32px 0; overflow: hidden; position: relative; } .logo-marquee-wrap::before, .logo-marquee-wrap::after { content: ''; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2; pointer-events: none; } .logo-marquee-wrap::before { left: 0; background: linear-gradient(to right, var(--cream-dark), transparent); } .logo-marquee-wrap::after { right: 0; background: linear-gradient(to left, var(--cream-dark), transparent); } .logo-marquee-track { display: flex; align-items: center; gap: 56px; width: max-content; animation: marquee 60s linear infinite; } .logo-marquee-track:hover { animation-play-state: paused; } @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(calc(-100% / 6 * 3)); } } .logo-marquee-track img { height: 32px; width: auto; max-width: 110px; object-fit: contain; flex-shrink: 0; filter: brightness(0) saturate(100%) invert(15%) sepia(15%) saturate(600%) hue-rotate(5deg) brightness(0.4); opacity: 0.75; transition: opacity 0.2s; } .logo-marquee-track img:hover { opacity: 1; }
 .logo-marquee-track a { display: flex; align-items: center; flex-shrink: 0; border-radius: 6px; }
 .logo-marquee-track a:focus-visible { outline: 2px solid var(--brown-mid); outline-offset: 6px; }
@@ -92,6 +128,15 @@
 @media (max-width: 480px) {
   .portfolio-card.satstreet-card, .portfolio-card.cielo-card { background-size: 100% auto; background-position: center top; background-color: var(--brown-dark); }
 }
+
+/* Consent checkbox and inline error: same patterns as the Transporte quote form.
+   The generic .form-group input style is undone on the checkbox so it renders natively. */
+.check-group { display: flex; align-items: flex-start; gap: 10px; }
+.check-group input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--brown-dark); flex-shrink: 0; margin-top: 3px; cursor: pointer; padding: 0; border: none; background: none; -webkit-appearance: auto; appearance: auto; }
+.check-group label { font-size: 13px; color: var(--brown-light); line-height: 1.55; cursor: pointer; }
+.check-group label a { color: var(--brown-dark); font-weight: 500; text-decoration: underline; }
+.field-error { font-size: 12px; color: #B83232; margin-top: 2px; display: none; }
+.field-error.show { display: block; }
 </style>
 </head>
 <body>
@@ -178,8 +223,8 @@
   </div>
   <div class="portfolio-grid reveal">
     <div class="portfolio-card dark satstreet-card" data-bgidx="14" style="grid-column:1/-1;"><div class="card-tag"><span id="t-tag_otc">OTC Bitcoin</span></div><h3>Satstreet Inc.</h3><p><span id="t-card_sat_p">Mesa de operaciones OTC de alto volumen con servicio personalizado. Liquidez de estándar oro diseñada para individuos de altísimo patrimonio neto e instituciones calificadas a nivel global.</span></p></div>
-    <div class="portfolio-card warm cielo-card" data-bgidx="16"><div class="card-decoration"></div><div class="card-tag"><span id="t-tag_privaviation">Aviación Privada</span></div><h3>Cielo Norte Aviación</h3><p><span id="t-card_cn_p">Vuelos chárter privados, transporte de carga aérea y turismo panorámico. Soluciones de aviación a medida que conectan El Salvador y Centroamérica con destinos estratégicos.</span></p></div>
-    <div class="portfolio-card bitcoin" data-bgidx="17" style="background-size:cover;background-position:center center;"><div class="card-decoration"></div><div class="card-tag"><span id="t-tag_comaviation">Aviación Comercial</span></div><h3>True North Airways</h3><p><span id="t-card_tn_p">Aerolínea especializada en rutas de turismo y carga comercial. Operaciones diseñadas para fortalecer la conectividad aérea de El Salvador con mercados internacionales clave.</span></p></div>
+    <div class="portfolio-card warm cielo-card" data-bgidx="16"><div class="card-decoration"></div><div class="card-tag"><span id="t-tag_privaviation">Aviación Privada</span></div><h3>Cielo Norte Aviación</h3><p><span id="t-card_cn_p">Vuelos privados, traslados ejecutivos y tours panorámicos en helicóptero en El Salvador y la región CA-4.</span></p></div>
+    <div class="portfolio-card bitcoin" data-bgidx="17" style="background-size:cover;background-position:center center;"><div class="card-decoration"></div><div class="card-tag"><span id="t-tag_comaviation">Aviación Comercial</span></div><h3>True North Airways</h3><p><span id="t-card_tn_p">Operador aéreo canadiense con más de 30 años de trayectoria, casa matriz de Cielo Norte Aviación.</span></p></div>
   </div>
   <div id="prensa" class="reveal" style="margin-top:64px;">
     <div class="portfolio-header" style="margin-bottom:40px; margin-left:0; margin-right:0;">
@@ -288,10 +333,10 @@
     <div class="reveal">
       <form class="contact-form" onsubmit="handleSubmit(event)">
         <div class="form-row">
-          <div class="form-group"><label><span id="t-lbl_nombre">Nombre *</span></label><input type="text" placeholder="Su nombre completo" data-ph-es="Su nombre completo" data-ph-en="Your full name" required></div>
-          <div class="form-group"><label><span id="t-lbl_email">Correo electrónico *</span></label><input type="email" placeholder="correo@ejemplo.com" data-ph-es="correo@ejemplo.com" data-ph-en="email@example.com" required></div>
+          <div class="form-group"><label><span id="t-lbl_nombre">Nombre *</span></label><input type="text" name="nombre" placeholder="Su nombre completo" data-ph-es="Su nombre completo" data-ph-en="Your full name" required></div>
+          <div class="form-group"><label><span id="t-lbl_email">Correo electrónico *</span></label><input type="email" name="email" placeholder="correo@ejemplo.com" data-ph-es="correo@ejemplo.com" data-ph-en="email@example.com" required></div>
         </div>
-        <div class="form-group"><label><span id="t-lbl_tel">Teléfono *</span></label><input type="tel" placeholder="+503 0000-0000" required></div>
+        <div class="form-group"><label><span id="t-lbl_tel">Teléfono *</span></label><input type="tel" name="telefono" placeholder="+503 0000-0000" required></div>
         <div class="form-group">
           <label><span id="t-lbl_motivo">¿Cuál es el motivo de la reunión? *</span></label>
           <div class="radio-group">
@@ -302,7 +347,14 @@
             <label class="radio-option"><input type="radio" name="motivo" value="otros"> <span id="t-radio_otros">Otros</span></label>
           </div>
         </div>
-        <div class="form-group"><label><span id="t-lbl_explica">Explique brevemente quién es y qué necesita *</span></label><textarea placeholder="Cuéntenos sobre usted y su propuesta..." data-ph-es="Cuéntenos sobre usted y su propuesta..." data-ph-en="Tell us about yourself and your proposal..." required></textarea></div>
+        <div class="form-group"><label><span id="t-lbl_explica">Explique brevemente quién es y qué necesita *</span></label><textarea name="mensaje" placeholder="Cuéntenos sobre usted y su propuesta..." data-ph-es="Cuéntenos sobre usted y su propuesta..." data-ph-en="Tell us about yourself and your proposal..." required></textarea></div>
+        <div class="form-group">
+          <div class="check-group">
+            <input type="checkbox" id="f-consent" name="consent" value="yes" required aria-required="true" aria-describedby="err-consent">
+            <label for="f-consent"><span id="t-lbl_consent">He leído el <a href="/privacidad/" target="_blank" rel="noopener">aviso de privacidad</a> y autorizo a EmpoderarSV a usar mis datos para responder a esta solicitud.</span></label>
+          </div>
+          <span class="field-error" id="err-consent" role="alert"><span id="t-err_consent">Debe aceptar el aviso de privacidad.</span></span>
+        </div>
         <button type="submit" class="btn-submit"><span id="t-btn_submit">Enviar solicitud →</span></button>
       </form>
     </div>
@@ -319,6 +371,7 @@
     <a href="#bitcoin"><span id="t-footer_btc">Bitcoin</span></a>
     <a href="#comunidad"><span id="t-footer_com">Comunidad</span></a>
     <a href="#contacto"><span id="t-footer_cont">Contacto</span></a>
+    <a href="/privacidad/"><span id="t-footer_privacy">Aviso de privacidad</span></a>
     <a href="mailto:hola@empoderarsv.com">hola@empoderarsv.com</a>
   </div>
   <div class="footer-divider"></div>
@@ -343,8 +396,43 @@
   }, { threshold: 0.12 });
   reveals.forEach(el => observer.observe(el));
 
+  /* Consent: the box is required. The browser's own "required" bubble is replaced by the
+     site's inline error, and submit is blocked in JS too in case validation is bypassed. */
+  const consentBox = document.getElementById('f-consent');
+  const consentError = document.getElementById('err-consent');
+  consentBox.addEventListener('invalid', function (e) {
+    e.preventDefault();
+    consentError.classList.add('show');
+  });
+  consentBox.addEventListener('change', function () {
+    if (consentBox.checked) consentError.classList.remove('show');
+  });
+
+  /* Everything the form sends, including evidence of consent with date and time. */
+  function buildSubmission(form) {
+    const now = new Date();
+    const stamp = now.toLocaleString('es-SV', { timeZone: 'America/El_Salvador', dateStyle: 'long', timeStyle: 'medium' });
+    const motivo = form.querySelector('input[name="motivo"]:checked');
+    return {
+      nombre: form.elements.nombre.value,
+      email: form.elements.email.value,
+      telefono: form.elements.telefono.value,
+      motivo: motivo ? motivo.value : '',
+      mensaje: form.elements.mensaje.value,
+      idioma: document.documentElement.lang,
+      consentimiento: 'Sí, aceptó el aviso de privacidad (https://www.empoderarsv.com/privacidad/) el ' + stamp + ' (hora de El Salvador), ' + now.toISOString()
+    };
+  }
+
   function handleSubmit(e) {
     e.preventDefault();
+    if (!consentBox.checked) {
+      consentError.classList.add('show');
+      consentBox.focus();
+      return;
+    }
+    const submission = buildSubmission(e.target);
+    /* Sending is not connected yet: when it is, send `submission` from here. */
     const btn = e.target.querySelector('.btn-submit');
     btn.textContent = 'Enviado ✓';
     btn.style.background = 'var(--brown-mid)';
@@ -437,8 +525,8 @@ const _T = {
   'tag_comaviation': ['Aviación Comercial', 'Commercial Aviation'],
   'card_sat_p':      ['Mesa de operaciones OTC de alto volumen con servicio personalizado. Liquidez de estándar oro diseñada para individuos de altísimo patrimonio neto e instituciones calificadas a nivel global.', 'High-volume OTC trading desk with personalized service. Gold-standard liquidity designed for ultra-high-net-worth individuals and qualified institutions globally.'],
   'card_mbe_p':      ['Red global de comercio electrónico, impresión profesional y logística internacional. Una de las franquicias de servicios empresariales más reconocidas, ahora integrada en nuestra cadena operativa.', 'Global e-commerce, professional printing and international logistics network. One of the most recognized business services franchises, now integrated into our operational chain.'],
-  'card_cn_p':       ['Vuelos chárter privados, transporte de carga aérea y turismo panorámico. Soluciones de aviación a medida que conectan El Salvador y Centroamérica con destinos estratégicos.', 'Private charter flights, air cargo transport and scenic tourism. Tailored aviation solutions connecting El Salvador and Central America with strategic destinations.'],
-  'card_tn_p':       ['Aerolínea especializada en rutas de turismo y carga comercial. Operaciones diseñadas para fortalecer la conectividad aérea de El Salvador con mercados internacionales clave.', "Airline specializing in tourism and commercial cargo routes. Operations designed to strengthen El Salvador's air connectivity with key international markets."],
+  'card_cn_p':       ['Vuelos privados, traslados ejecutivos y tours panorámicos en helicóptero en El Salvador y la región CA-4.', 'Private helicopter flights, executive transfers and scenic tours in El Salvador and the CA-4 region.'],
+  'card_tn_p':       ['Operador aéreo canadiense con más de 30 años de trayectoria, casa matriz de Cielo Norte Aviación.', 'Canadian air operator with over 30 years of history, parent company of Cielo Norte Aviación.'],
   'lbl_minority':    ['Inversiones minoritarias', 'Minority Investments'],
   'min_h3_pre':      ['Tecnologías habilitadoras ', 'Enabling technologies '],
   'min_h3_em':       ['del ecosistema Bitcoin', 'of the Bitcoin ecosystem'],
@@ -475,6 +563,9 @@ const _T = {
   'footer_btc':      ['Bitcoin', 'Bitcoin'],
   'footer_com':      ['Comunidad', 'Community'],
   'footer_cont':     ['Contacto', 'Contact'],
+  'footer_privacy':  ['Aviso de privacidad', 'Privacy notice'],
+  'lbl_consent':     ['He leído el <a href="/privacidad/" target="_blank" rel="noopener">aviso de privacidad</a> y autorizo a EmpoderarSV a usar mis datos para responder a esta solicitud.', 'I have read the <a href="/privacidad/" target="_blank" rel="noopener">privacy notice</a> and allow EmpoderarSV to use my data to respond to this request.'],
+  'err_consent':     ['Debe aceptar el aviso de privacidad.', 'You must accept the privacy notice.'],
   'footer_copy':     ['© 2026 EmpoderarSV. Todos los derechos reservados.', '© 2026 EmpoderarSV. All rights reserved.'],
 };
 

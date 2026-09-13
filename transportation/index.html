@@ -6,14 +6,50 @@
 <meta name="description" content="División de Transporte, Empoderar coordina transporte, documentación, aduanas, protección de carga y resolución de imprevistos.">
 <title>División de Transporte</title>
 <link rel="icon" type="image/png" href="../favicon empoderar.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/montserrat-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Start the first hero image before the parser reaches it, it is the LCP element -->
 <link rel="preload" as="image" fetchpriority="high"
       imagesrcset="img/hero-plane-1280.webp 1280w, img/hero-plane-1920.webp 1920w, img/hero-plane-2560.webp 2560w"
       imagesizes="100vw" type="image/webp">
 <style>
+/* Montserrat, self-hosted (was Google Fonts) */
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/montserrat-latin-ext-italic.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/montserrat-latin-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/montserrat-latin-ext-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/montserrat-latin-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ============================================================
    EMPODERAR TRANSPORTATION, DESIGN SYSTEM
    Mirrors index.html: same variables, typography, patterns.
@@ -1298,6 +1334,7 @@ footer { padding: 60px 48px 40px; display: flex; flex-direction: column; align-i
     <a href="#proceso" id="t-f_proc">Proceso</a>
     <a href="#cotizar" id="t-f_quot">Cotizar</a>
     <a href="#contacto" id="t-f_cont">Contacto</a>
+    <a href="/privacidad/" id="t-f_privacy">Aviso de privacidad</a>
     <a href="mailto:hola@empoderarsv.com">hola@empoderarsv.com</a>
   </div>
   <div class="footer-divider"></div>
@@ -1720,6 +1757,7 @@ const _T = {
   'f_proc':         ['Proceso', 'How It Works'],
   'f_quot':         ['Cotizar', 'Get a Quote'],
   'f_cont':         ['Contacto', 'Contact'],
+  'f_privacy':      ['Aviso de privacidad', 'Privacy notice'],
   'footer_copy':    ['© 2026 EmpoderarSV. Todos los derechos reservados.', '© 2026 EmpoderarSV. All rights reserved.'],
   'btc_badge':      ['Bitcoin &amp; Lightning habilitado', 'Bitcoin &amp; Lightning enabled'],
   'btc_h2':         ['Aceptamos pagos en Bitcoin', 'We accept Bitcoin payments'],
