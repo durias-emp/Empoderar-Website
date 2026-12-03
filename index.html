@@ -147,17 +147,23 @@
 .hero h1 { color: var(--cream-light); }
 .hero h1 em { color: #E9DCC6; }
 .hero p { color: rgba(250,247,242,0.9); }
-.hero .hero-badge { background: rgba(44,31,20,0.55); border-color: rgba(255,255,255,0.22); color: var(--cream-light); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.hero .hero-badge { background: linear-gradient(135deg, rgba(255,255,255,0.24), rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.38); color: #fff; backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 6px 24px rgba(0,0,0,0.16); text-shadow: 0 1px 2px rgba(0,0,0,0.25); }
+.hero .hero-badge span { color: #fff; } .hero .hero-badge span:last-child { color: #FFC56B; font-weight: 600; }
 .hero .btn-primary { background: var(--cream-light); color: var(--brown-dark); }
 .hero .btn-primary:hover { background: #fff; }
-.hero .btn-secondary { color: var(--cream-light); border-color: rgba(255,255,255,0.5); }
-.hero .btn-secondary:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+.hero .btn-secondary { color: #fff; background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06)); border: 1px solid rgba(255,255,255,0.4); backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 6px 24px rgba(0,0,0,0.16); text-shadow: 0 1px 2px rgba(0,0,0,0.25); }
+.hero .btn-secondary:hover { border-color: rgba(255,255,255,0.7); background: linear-gradient(135deg, rgba(255,255,255,0.32), rgba(255,255,255,0.12)); }
 @media (max-width: 900px) {
   /* the menu pill scrolls with the page here: keep it under the logo and slide the video up behind both */
   #navbar { margin-top: 78px; }
   .hero { margin: -132px 0 16px; min-height: calc(100vh + 132px); min-height: calc(100svh + 132px); padding: 170px 20px 56px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
+/* Glass over the video: language switch always, menu pill while it sits over the video */
+.lang-toggle, nav#navbar.on-video { background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.07)); border: 1px solid rgba(255,255,255,0.38); backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 0 rgba(255,255,255,0.1), 0 8px 32px rgba(0,0,0,0.18); }
+.lang-toggle button, nav#navbar.on-video .nav-links a { color: rgba(255,255,255,0.9); text-shadow: 0 1px 2px rgba(0,0,0,0.25); }
+.lang-toggle button:hover, nav#navbar.on-video .nav-links a:hover { color: #fff; }
+.lang-toggle button.active, nav#navbar.on-video .nav-links a.active { color: #fff; background: rgba(255,255,255,0.24); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 1px 6px rgba(0,0,0,0.12); }
 </style>
 </head>
 <body>
@@ -167,7 +173,7 @@
 </div>
 
 
-<nav id="navbar">
+<nav id="navbar" class="on-video">
   <div class="nav-links">
     <a href="#nosotros"><span id="t-nav_nosotros">Nosotros</span></a>
     <a href="#inversiones"><span id="t-nav_inversiones">Inversiones</span></a>
@@ -382,7 +388,11 @@
   const navbar = document.getElementById('navbar');
   const navLinks = document.querySelectorAll('.nav-links a');
   const sections = document.querySelectorAll('section[id], div#prensa');
+  const heroEl = document.querySelector('.hero');
+  function navOverVideo() { if (heroEl) navbar.classList.toggle('on-video', heroEl.getBoundingClientRect().bottom > navbar.getBoundingClientRect().bottom + 8); }
+  navOverVideo(); window.addEventListener('resize', navOverVideo);
   window.addEventListener('scroll', () => {
+    navOverVideo();
     navbar.classList.toggle('scrolled', window.innerWidth > 900 && window.scrollY > 40);
     let current = '';
     sections.forEach(sec => { if (window.scrollY >= sec.offsetTop - 120) current = sec.id; });
