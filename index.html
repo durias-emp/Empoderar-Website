@@ -139,8 +139,8 @@
 .field-error.show { display: block; }
 
 /* Hero video: San Salvador from the air, full screen, no layer over it */
-.hero { position: relative; overflow: hidden; isolation: isolate; margin: calc(-1 * var(--hdr, 0px)) 0 24px; border-radius: 0; min-height: 100vh; min-height: 100svh; justify-content: center; padding: calc(var(--hdr, 0px) + 48px) 48px 96px; background: var(--brown-dark) url(video/hero-poster.jpg) center / cover no-repeat; }
-.top-bar { position: relative; z-index: 20; }
+.hero { position: relative; overflow: hidden; isolation: isolate; margin: 0 0 24px; border-radius: 0; width: 100%; min-height: 100vh; min-height: 100svh; justify-content: center; padding: 128px 48px 96px; background: var(--brown-dark) url(video/hero-poster.jpg) center / cover no-repeat; }
+.top-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 20; }
 .site-logo img { filter: brightness(0) invert(1) !important; }
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .hero h1, .hero p { text-shadow: 0 2px 18px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.35); }
@@ -152,7 +152,11 @@
 .hero .btn-primary:hover { background: #fff; }
 .hero .btn-secondary { color: var(--cream-light); border-color: rgba(255,255,255,0.5); }
 .hero .btn-secondary:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
-@media (max-width: 900px) { .hero { margin: calc(-1 * var(--hdr, 0px)) 0 16px; padding: calc(var(--hdr, 0px) + 32px) 20px 56px; } }
+@media (max-width: 900px) {
+  /* the menu pill scrolls with the page here: keep it under the logo and slide the video up behind both */
+  #navbar { margin-top: 78px; }
+  .hero { margin: -132px 0 16px; min-height: calc(100vh + 132px); min-height: calc(100svh + 132px); padding: 170px 20px 56px; }
+}
 @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
 </style>
 </head>
@@ -487,20 +491,6 @@ document.querySelectorAll('[data-isrc]').forEach(el=>{
 });
 
 // Hero video starts at the very top of the page, behind the logo and menu.
-(function(){
-  const hero=document.querySelector('.hero');
-  if(!hero)return;
-  function fit(){
-    hero.style.marginTop='0px';
-    const top=hero.getBoundingClientRect().top+window.scrollY;
-    hero.style.marginTop='';
-    document.documentElement.style.setProperty('--hdr',top+'px');
-  }
-  fit();
-  window.addEventListener('load',fit);
-  let t; window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,150);});
-})();
-
 // Logo bands: repeat the logos until one half is wider than the band, then
 // repeat that half once, so the loop never shows an empty end on wide screens.
 (function(){
