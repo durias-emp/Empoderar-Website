@@ -145,7 +145,7 @@
 /* below the first screen the video fades softly into the cream page instead of ending in a hard line */
 .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(to bottom, rgba(244,239,230,0), rgba(244,239,230,0.55) 55%, rgb(244,239,230)); z-index: -1; pointer-events: none; }
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.hero h1, .hero p { text-shadow: 0 0 2px rgba(0,0,0,0.45), 0 2px 14px rgba(0,0,0,0.5), 0 0 32px rgba(0,0,0,0.3); }
+.hero h1, .hero p { text-shadow: 0 2px 18px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.35); }
 .hero h1 { color: var(--cream-light); }
 .hero h1 em { color: #E9DCC6; }
 .hero p { color: rgba(250,247,242,0.9); }
@@ -166,17 +166,6 @@
 .lang-toggle button, nav#navbar.on-video .nav-links a { color: rgba(255,255,255,0.9); text-shadow: 0 1px 2px rgba(0,0,0,0.25); }
 .lang-toggle button:hover, nav#navbar.on-video .nav-links a:hover { color: #fff; }
 .lang-toggle button.active, nav#navbar.on-video .nav-links a.active { color: #fff; background: rgba(255,255,255,0.24); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 1px 6px rgba(0,0,0,0.12); }
-/* Smart contrast: a script reads the video behind each item; over bright sky the item turns dark */
-.hero h1, .hero h1 em, .hero p, .hero .hero-badge, .hero .hero-badge span, .hero .btn-secondary, .lang-toggle, .lang-toggle button, nav#navbar.on-video, nav#navbar.on-video .nav-links a, .site-logo img { transition: color .6s ease, background .6s ease, border-color .6s ease, text-shadow .6s ease, filter .6s ease, box-shadow .6s ease; }
-.hero h1.on-light { color: var(--brown-dark); text-shadow: 0 0 2px rgba(255,255,255,0.7), 0 0 16px rgba(255,255,255,0.8), 0 0 36px rgba(255,255,255,0.5); }
-.hero h1.on-light em { color: #6B4A22; }
-.hero p { background: linear-gradient(135deg, rgba(20,14,8,0.22), rgba(20,14,8,0.12)); backdrop-filter: blur(14px) saturate(150%); -webkit-backdrop-filter: blur(14px) saturate(150%); border: 1px solid rgba(255,255,255,0.22); border-radius: 22px; padding: 12px 22px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.25); }
-.hero p.on-light { background: linear-gradient(135deg, rgba(255,255,255,0.45), rgba(255,255,255,0.25)); border-color: rgba(255,255,255,0.6); color: var(--brown-dark); font-weight: 500; text-shadow: 0 0 2px rgba(255,255,255,0.8), 0 0 12px rgba(255,255,255,0.9), 0 0 26px rgba(255,255,255,0.6); }
-.hero .hero-badge.on-light, .hero .btn-secondary.on-light, .lang-toggle.on-light, nav#navbar.on-video.on-light { background: linear-gradient(135deg, rgba(255,255,255,0.5), rgba(255,255,255,0.28)); border-color: rgba(255,255,255,0.7); box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 8px 28px rgba(44,31,20,0.12); }
-.hero .hero-badge.on-light span, .hero .btn-secondary.on-light, .lang-toggle.on-light button, nav#navbar.on-video.on-light .nav-links a { color: var(--brown-dark); text-shadow: none; }
-.hero .hero-badge.on-light span:last-child { color: #B8650A; }
-.lang-toggle.on-light button.active, nav#navbar.on-video.on-light .nav-links a.active { background: rgba(255,255,255,0.8); color: var(--brown-dark); }
-.site-logo.on-light img { filter: brightness(0) saturate(100%) invert(12%) sepia(15%) saturate(600%) hue-rotate(5deg) !important; }
 </style>
 </head>
 <body>
@@ -655,37 +644,6 @@ function setLang(lang) {
 (function() {
   const saved = localStorage.getItem('esv-lang') || 'es';
   if (saved === 'en') setLang('en');
-})();
-</script>
-<script>
-// Smart contrast: every ~300 ms, measure how bright the video is behind each item over it,
-// and give the item the class "on-light" when the background is bright (dark text), removing it when dark.
-(function(){
-  const video=document.querySelector('.hero-video'); if(!video) return;
-  const items=[...document.querySelectorAll('.hero h1, .hero p, .hero .hero-badge, .hero .btn-secondary, .lang-toggle, .site-logo, #navbar')];
-  const c=document.createElement('canvas'); c.width=192; c.height=108;
-  const ctx=c.getContext('2d',{willReadFrequently:true});
-  function tick(){
-    if(video.readyState<2 || document.hidden) return;
-    const R=video.getBoundingClientRect(); if(R.bottom<0) return;
-    const vw=video.videoWidth, vh=video.videoHeight; if(!vw) return;
-    try{ ctx.drawImage(video,0,0,c.width,c.height); }catch(e){ return; }
-    const scale=Math.max(R.width/vw,R.height/vh), ox=(R.width-vw*scale)/2, oy=(R.height-vh*scale)/2, k=c.width/vw;
-    items.forEach(el=>{
-      if(el.id==='navbar' && !el.classList.contains('on-video')){ el.classList.remove('on-light'); return; }
-      const r=el.getBoundingClientRect(); if(!r.width||!r.height) return;
-      let x0=Math.floor(((r.left-R.left-ox)/scale)*k), y0=Math.floor(((r.top-R.top-oy)/scale)*k);
-      let x1=Math.ceil(((r.right-R.left-ox)/scale)*k), y1=Math.ceil(((r.bottom-R.top-oy)/scale)*k);
-      x0=Math.max(0,x0); y0=Math.max(0,y0); x1=Math.min(c.width,x1); y1=Math.min(c.height,y1);
-      if(x1-x0<1||y1-y0<1) return;
-      const d=ctx.getImageData(x0,y0,x1-x0,y1-y0).data; let sum=0,n=0;
-      for(let i=0;i<d.length;i+=4){ sum+=0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2]; n++; }
-      const lum=sum/n/255, on=el.classList.contains('on-light');
-      const hi=el.tagName==='P'?0.55:0.6, lo=hi-0.1;
-      if(!on && lum>hi) el.classList.add('on-light'); else if(on && lum<lo) el.classList.remove('on-light');
-    });
-  }
-  setInterval(tick,300);
 })();
 </script>
 </body>
