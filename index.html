@@ -139,9 +139,11 @@
 .field-error.show { display: block; }
 
 /* Hero video: San Salvador from the air, full screen, no layer over it */
-.hero { position: relative; overflow: hidden; isolation: isolate; margin: 0 0 24px; border-radius: 0; width: 100%; min-height: 100vh; min-height: 100svh; justify-content: center; padding: 128px 48px 96px; background: var(--brown-dark) url(video/hero-poster.jpg) center / cover no-repeat; }
+.hero { position: relative; overflow: hidden; isolation: isolate; margin: 0 0 24px; border-radius: 0; width: 100%; min-height: calc(100vh + 160px); min-height: calc(100lvh + 160px); justify-content: center; padding: 128px 48px 256px; background: var(--brown-dark) url(video/hero-poster.jpg) center / cover no-repeat; }
 .top-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 20; }
 .site-logo img { filter: brightness(0) invert(1) !important; }
+/* below the first screen the video fades softly into the cream page instead of ending in a hard line */
+.hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(to bottom, rgba(244,239,230,0), rgba(244,239,230,0.55) 55%, rgb(244,239,230)); z-index: -1; pointer-events: none; }
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .hero h1, .hero p { text-shadow: 0 2px 18px rgba(0,0,0,0.45), 0 1px 3px rgba(0,0,0,0.35); }
 .hero h1 { color: var(--cream-light); }
@@ -156,7 +158,7 @@
 @media (max-width: 900px) {
   /* the menu pill scrolls with the page here: keep it under the logo and slide the video up behind both */
   #navbar { margin-top: 78px; }
-  .hero { margin: -132px 0 16px; min-height: calc(100vh + 132px); min-height: calc(100svh + 132px); padding: 170px 20px 56px; }
+  .hero { margin: -132px 0 16px; min-height: calc(100vh + 292px); min-height: calc(100lvh + 292px); padding: 170px 20px 216px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
 /* Glass over the video: language switch always, menu pill while it sits over the video */
@@ -389,7 +391,7 @@
   const navLinks = document.querySelectorAll('.nav-links a');
   const sections = document.querySelectorAll('section[id], div#prensa');
   const heroEl = document.querySelector('.hero');
-  function navOverVideo() { if (heroEl) navbar.classList.toggle('on-video', heroEl.getBoundingClientRect().bottom > navbar.getBoundingClientRect().bottom + 8); }
+  function navOverVideo() { if (heroEl) navbar.classList.toggle('on-video', heroEl.getBoundingClientRect().bottom - 160 > navbar.getBoundingClientRect().bottom + 8); }
   navOverVideo(); window.addEventListener('resize', navOverVideo);
   window.addEventListener('scroll', () => {
     navOverVideo();
