@@ -162,13 +162,13 @@
 }
 @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
 /* Partner logos ride on the video, at the bottom of the first screen, in the same dark glass as the menu */
-.hero .logo-marquee-wrap { position: absolute; left: 24px; right: 24px; bottom: 184px; margin: 0; padding: 26px 0; z-index: 2; background: linear-gradient(135deg, rgba(28,20,12,0.34), rgba(28,20,12,0.2)); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 0 rgba(255,255,255,0.1), 0 8px 32px rgba(0,0,0,0.18); }
+.hero .logo-marquee-wrap { position: absolute; left: 0; right: 0; border-radius: 0 !important; border-left: 0 !important; border-right: 0 !important; bottom: 184px; margin: 0; padding: 26px 0; z-index: 2; background: linear-gradient(135deg, rgba(28,20,12,0.34), rgba(28,20,12,0.2)); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 0 rgba(255,255,255,0.1), 0 8px 32px rgba(0,0,0,0.18); }
 .hero .logo-marquee-wrap::before, .hero .logo-marquee-wrap::after { display: none; }
 .logo-marquee-fade { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 80px, #000 calc(100% - 80px), transparent); mask-image: linear-gradient(to right, transparent, #000 80px, #000 calc(100% - 80px), transparent); }
 .hero .logo-marquee-track img { filter: brightness(0) invert(1) drop-shadow(0 1px 2px rgba(0,0,0,0.3)); opacity: 0.88; }
 .hero .logo-marquee-track img:hover, .hero .logo-marquee-track a:focus-visible img { opacity: 1; }
 .hero .logo-marquee-track a:focus-visible { outline-color: #fff; }
-@media (max-width: 900px) { .hero .logo-marquee-wrap { left: 10px; right: 10px; bottom: 200px; padding: 20px 0; border-radius: 20px; } }
+@media (max-width: 900px) { .hero .logo-marquee-wrap { bottom: 200px; padding: 20px 0; } }
 /* Glass over the video: language switch always, menu pill while it sits over the video */
 .lang-toggle, nav#navbar.on-video { background: linear-gradient(135deg, rgba(28,20,12,0.34), rgba(28,20,12,0.2)); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 0 rgba(255,255,255,0.1), 0 8px 32px rgba(0,0,0,0.18); }
 .lang-toggle button, nav#navbar.on-video .nav-links a { color: rgba(255,255,255,0.9); text-shadow: 0 1px 2px rgba(0,0,0,0.25); }
