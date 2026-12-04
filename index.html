@@ -169,6 +169,10 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit !
   .hero { margin: -132px 0 16px; min-height: calc(100vh + 132px); min-height: calc(100lvh + 132px); padding: 170px 20px 152px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
+/* John's quote with his photo */
+.credo-block.has-photo { display: flex; align-items: center; gap: 28px; }
+.credo-photo { flex-shrink: 0; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px rgba(250,247,242,0.16), 0 10px 28px rgba(0,0,0,0.3); }
+@media (max-width: 600px) { .credo-block.has-photo { flex-direction: column; align-items: flex-start; gap: 18px; } .credo-photo { width: 80px; height: 80px; } }
 /* People section: round photos, click a person for their bio */
 #equipo { background: var(--brown-dark); color: var(--cream-light); border-radius: 32px; margin: 0 24px; }
 .team-wrap { max-width: 1100px; margin: 0 auto; }
@@ -298,9 +302,12 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit !
       <h2 class="section-title"><span id="t-nos_h2_pre">Una familia canadiense con </span><em><span id="t-nos_h2_em">misión</span></em><span id="t-nos_h2_post"> salvadoreña</span></h2>
       <p class="section-body" style="margin-bottom:24px;"><span id="t-nos_p1">EMPODERARSV fue fundada para buscar oportunidades económicas sostenibles y programas sociales que nivelan el campo de juego para todos los salvadoreños.</span></p>
       <p class="section-body"><span id="t-nos_p2">Contratamos localmente siempre que sea posible.</span></p>
-      <div class="credo-block">
+      <div class="credo-block has-photo">
+        <img class="credo-photo" src="img/team/john-mcbride.jpg" alt="John McBride" width="104" height="104" loading="lazy">
+        <div class="credo-text">
         <blockquote><span id="t-nos_quote">"Si podemos ayudar, lo haremos. Esa es la razón por la que estamos aquí."</span></blockquote>
         <cite><span id="t-nos_cite">John McBride, Fundador</span></cite>
+        </div>
       </div>
     </div>
     <div class="about-photo reveal">
@@ -408,7 +415,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit !
       <p class="section-body"><span id="t-team_sub">Conoce al equipo que impulsa nuestras inversiones y programas en El Salvador.</span></p>
     </div>
     <div class="team-row team-lead reveal">
-      <button type="button" class="team-card" data-person="john" aria-haspopup="dialog">
+      <button type="button" class="team-card" data-person="john" data-photo="img/team/john-mcbride.jpg" aria-haspopup="dialog">
         <span class="team-photo" aria-hidden="true"><span class="team-initials">JM</span></span>
         <span class="team-name">John McBride</span>
         <span class="team-role"><span id="t-team_john_role">Cofundador</span></span>
