@@ -237,6 +237,9 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit !
   .team-lead, .team-more { grid-template-columns: repeat(2, 1fr); gap: 28px 12px; }
   .team-more { margin-top: 28px; }
   .team-photo, .team-more .team-photo { width: 124px; height: 124px; }
+  .team-lead, .team-more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-card { max-width: 100%; }
+  .team-photo, .team-more .team-photo { width: min(124px, 32vw); height: min(124px, 32vw); }
   .team-initials, .team-more .team-initials { font-size: 34px; }
   .team-name { font-size: 16px; }
   .team-role { font-size: 12px; }
@@ -276,7 +279,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit !
    logo strip stay inside the part of the screen the toolbar never covers (100svh). */
 @media (max-width: 900px) {
   /* the hero starts 7px above the screen (pulled up under the logo and menu): end it at the screen's bottom edge */
-  .hero { min-height: calc(100lvh + 7px); padding-top: 142px; padding-bottom: calc(100lvh - 100svh + 102px); }
+  .hero { margin-top: 0; min-height: 100lvh; padding-top: 104px; padding-bottom: calc(100lvh - 100svh + 102px); }
   .hero .logo-marquee-wrap { bottom: calc(100lvh - 100svh + 16px); padding: 16px 0; }
   .hero h1 { font-size: clamp(30px, 8.8vw, 52px); margin-bottom: 16px; }
   .hero p { font-size: 15px; line-height: 1.55; margin-bottom: 24px; }
@@ -284,7 +287,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit !
   .hero .btn-primary, .hero .btn-secondary { font-size: 15px; padding: 14px 30px; }
 }
 @media (max-width: 900px) and (max-height: 680px) {
-  .hero { padding-top: 142px; padding-bottom: calc(100lvh - 100svh + 100px); }
+  .hero { padding-top: 92px; padding-bottom: calc(100lvh - 100svh + 100px); }
   .hero .logo-marquee-wrap { bottom: calc(100lvh - 100svh + 10px); padding: 12px 0; }
   .hero .btn-secondary { display: none; }
   .hero h1 { font-size: clamp(28px, min(8.6vw, 5.4svh), 48px); }
@@ -292,12 +295,54 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit !
   .hero .hero-badge { margin-bottom: 12px; }
   .hero .btn-primary, .hero .btn-secondary { padding: 12px 28px; }
 }
-@media (max-width: 900px) and (max-height: 600px) { .hero .hero-badge { display: none; } .hero { padding-top: 136px; } }
+@media (max-width: 900px) and (max-height: 600px) { .hero .hero-badge { display: none; } .hero { padding-top: 84px; } }
 /* Glass over the video: language switch always, menu pill while it sits over the video */
 .lang-toggle, nav#navbar.on-video { background: linear-gradient(135deg, rgba(28,20,12,0.34), rgba(28,20,12,0.2)); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 0 rgba(255,255,255,0.1), 0 8px 32px rgba(0,0,0,0.18); }
 .lang-toggle button, nav#navbar.on-video .nav-links a { color: rgba(255,255,255,0.9); text-shadow: 0 1px 2px rgba(0,0,0,0.25); }
 .lang-toggle button:hover, nav#navbar.on-video .nav-links a:hover { color: #fff; }
 .lang-toggle button.active, nav#navbar.on-video .nav-links a.active { color: #fff; background: rgba(255,255,255,0.24); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 1px 6px rgba(0,0,0,0.12); }
+</style>
+<style>
+/* Phones and tablets: a round 3-line menu button that stays at the top right, opening a full-screen menu */
+.menu-btn, .mobile-menu { display: none; }
+@media (max-width: 900px) {
+  #navbar { display: none !important; }
+  .top-bar .lang-toggle { margin-right: 58px; }
+  .menu-btn { display: flex; position: fixed; top: 28px; right: 16px; z-index: 300; width: 46px; height: 46px; padding: 0; border-radius: 50%; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    background: linear-gradient(135deg, rgba(28,20,12,0.34), rgba(28,20,12,0.2)); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 6px 24px rgba(0,0,0,0.16); transition: background 0.3s, border-color 0.3s, box-shadow 0.3s; }
+  .menu-btn span { display: block; width: 20px; height: 2px; border-radius: 2px; background: #fff; transition: transform 0.32s cubic-bezier(.2,.8,.2,1), opacity 0.2s, background 0.3s; }
+  .menu-btn.on-light { background: rgba(250,247,242,0.86); border-color: rgba(140,122,101,0.25); box-shadow: 0 4px 18px rgba(44,31,20,0.12); }
+  .menu-btn.on-light span { background: var(--brown-dark); }
+  .menu-btn[aria-expanded="true"], .menu-btn[aria-expanded="true"].on-light { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.3); box-shadow: none; }
+  .menu-btn[aria-expanded="true"] span { background: #fff; }
+  .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .menu-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+  .mobile-menu { display: flex; position: fixed; inset: 0; z-index: 250; flex-direction: column; justify-content: space-between; overflow-y: auto; overscroll-behavior: contain;
+    padding: 104px 28px calc(32px + env(safe-area-inset-bottom));
+    background: rgba(28,20,12,0.94); backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
+    opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s linear 0.3s; }
+  .mobile-menu.open { opacity: 1; visibility: visible; transition: opacity 0.3s ease; }
+  .mobile-menu-links { display: flex; flex-direction: column; }
+  .mobile-menu-links a { font-family: var(--serif); font-size: clamp(26px, 7.6vw, 40px); font-weight: 600; letter-spacing: -0.02em; color: var(--cream-light); text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: space-between; align-items: center;
+    opacity: 0; transform: translateY(14px); transition: opacity 0.35s ease, transform 0.45s cubic-bezier(.2,.8,.2,1), color 0.2s; }
+  .mobile-menu-links a::after { content: '→'; font-family: var(--sans); font-size: 0.6em; font-weight: 400; opacity: 0.45; }
+  .mobile-menu-links a.active { color: #E9B872; }
+  .mobile-menu.open .mobile-menu-links a { opacity: 1; transform: none; }
+  .mobile-menu.open .mobile-menu-links a:nth-child(2) { transition-delay: 0.04s; }
+  .mobile-menu.open .mobile-menu-links a:nth-child(3) { transition-delay: 0.08s; }
+  .mobile-menu.open .mobile-menu-links a:nth-child(4) { transition-delay: 0.12s; }
+  .mobile-menu.open .mobile-menu-links a:nth-child(5) { transition-delay: 0.16s; }
+  .mobile-menu-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 36px; flex-wrap: wrap; }
+  .mobile-menu-foot .menu-cta { font-family: var(--sans); font-size: 15px; font-weight: 500; color: var(--brown-dark); background: var(--cream-light); text-decoration: none; padding: 14px 26px; border-radius: 50px; }
+  .mobile-menu-lang { display: inline-flex; padding: 4px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.06); }
+  .mobile-menu-lang button { font-family: var(--sans); font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.75); background: transparent; border: 0; padding: 8px 14px; border-radius: 50px; cursor: pointer; }
+  .mobile-menu-lang button.active { color: #fff; background: rgba(255,255,255,0.18); }
+  html.menu-open, html.menu-open body { overflow: hidden; }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) { .mobile-menu, .mobile-menu-links a, .menu-btn span { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -316,6 +361,15 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit !
     <a href="#contacto"><span id="t-nav_contacto">Contacto</span></a>
   </div>
 </nav>
+<button type="button" class="menu-btn" id="menuBtn" aria-label="Menú" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert>
+  <div class="mobile-menu-links" role="navigation" aria-label="Menú"></div>
+  <div class="mobile-menu-foot">
+    <div class="mobile-menu-lang"><button type="button" data-lang="es">ESP</button><button type="button" data-lang="en">ENG</button></div>
+    <a class="menu-cta" href="#contacto"></a>
+  </div>
+</div>
+
 
 <section class="hero">
   <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
@@ -759,7 +813,7 @@ document.querySelectorAll('[data-isrc]').forEach(el=>{
   // A trackpad flick keeps sending scroll events for a second or more after the
   // fingers leave: swallow that whole flick so the page lands and stays put.
   window.addEventListener('wheel',e=>{
-    if(e.ctrlKey) return;
+    if(e.ctrlKey || document.documentElement.classList.contains('menu-open')) return;
     const now=performance.now(), gap=now-lastWheel; lastWheel=now;
     if(busy || (held && gap<240)){ e.preventDefault(); return; }
     held=false;
@@ -769,13 +823,13 @@ document.querySelectorAll('[data-isrc]').forEach(el=>{
   let ty=null;
   window.addEventListener('touchstart',e=>{ ty=e.touches.length===1?e.touches[0].clientY:null; },{passive:true});
   window.addEventListener('touchmove',e=>{
-    if(ty===null) return; const dy=ty-e.touches[0].clientY;
+    if(ty===null || document.documentElement.classList.contains('menu-open')) return; const dy=ty-e.touches[0].clientY;
     if(Math.abs(dy)<8) return;
     const dir=dy>0?1:-1;
     if(busy || target(dir)!==null){ e.preventDefault(); if(!busy && performance.now()>=lockUntil && Math.abs(dy)>12){ go(target(dir)); ty=null; } }
   },{passive:false});
   window.addEventListener('keydown',e=>{
-    if(e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+    if(document.documentElement.classList.contains('menu-open') || (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]'))) return;
     const down=['ArrowDown','PageDown',' ','Spacebar'].includes(e.key)&&!e.shiftKey, up=['ArrowUp','PageUp'].includes(e.key)||(e.key===' '&&e.shiftKey);
     if(down) handle(1,e); else if(up) handle(-1,e);
   });
@@ -965,6 +1019,49 @@ function setLang(lang) {
 (function() {
   const saved = localStorage.getItem('esv-lang') || 'es';
   if (saved === 'en') setLang('en');
+})();
+</script>
+<script>
+// Phones and tablets: the 3-line menu (built from the main menu, so both always say the same thing)
+(function(){
+  const btn=document.getElementById('menuBtn'), menu=document.getElementById('mobileMenu');
+  if(!btn||!menu) return;
+  const list=menu.querySelector('.mobile-menu-links'), cta=menu.querySelector('.menu-cta');
+  const home=!!document.querySelector('.hero');
+  if(!home) cta.href='/#contacto';
+  const fill=()=>{
+    const en=document.documentElement.lang==='en';
+    list.innerHTML='';
+    document.querySelectorAll('#navbar .nav-links a').forEach(a=>{
+      const l=document.createElement('a'); l.href=a.getAttribute('href'); l.textContent=a.textContent.trim();
+      if(a.classList.contains('active')) l.classList.add('active');
+      list.appendChild(l);
+    });
+    cta.textContent=en?'Request a Meeting':'Solicitar reunión';
+    btn.setAttribute('aria-label', btn.getAttribute('aria-expanded')==='true' ? (en?'Close menu':'Cerrar menú') : (en?'Open menu':'Abrir menú'));
+    list.setAttribute('aria-label', en?'Menu':'Menú');
+    menu.querySelectorAll('.mobile-menu-lang button').forEach(b=>b.classList.toggle('active', b.dataset.lang===(en?'en':'es')));
+  };
+  const open=()=>{ fill(); menu.classList.add('open'); menu.removeAttribute('inert'); menu.setAttribute('aria-hidden','false'); btn.setAttribute('aria-expanded','true'); document.documentElement.classList.add('menu-open'); fill(); const f=list.querySelector('a'); if(f) setTimeout(()=>f.focus({preventScroll:true}),60); };
+  const close=(back)=>{ menu.classList.remove('open'); menu.setAttribute('inert',''); menu.setAttribute('aria-hidden','true'); btn.setAttribute('aria-expanded','false'); document.documentElement.classList.remove('menu-open'); fill(); if(back) btn.focus({preventScroll:true}); };
+  btn.addEventListener('click',()=> btn.getAttribute('aria-expanded')==='true' ? close(true) : open());
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && menu.classList.contains('open')) close(true); });
+  addEventListener('resize',()=>{ if(innerWidth>900 && menu.classList.contains('open')) close(false); });
+  menu.addEventListener('click',e=>{
+    const b=e.target.closest('.mobile-menu-lang button');
+    if(b){ window.setLang(b.dataset.lang); return; }
+    const a=e.target.closest('a'); if(!a) return;
+    const h=a.getAttribute('href');
+    close(false);
+    if(h.startsWith('#')){ e.preventDefault(); const t=document.querySelector(h); if(t) requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth',block:'start'})); }
+  });
+  // light button once the page has scrolled past the video
+  const hero=document.querySelector('.hero');
+  const tone=()=>btn.classList.toggle('on-light', !hero || hero.getBoundingClientRect().bottom < 70);
+  tone(); addEventListener('scroll',tone,{passive:true}); addEventListener('resize',tone);
+  // keep the button's label in the page's language
+  if(typeof window.setLang==='function'){ const sl=window.setLang; window.setLang=function(l){ sl(l); fill(); }; }
+  fill();
 })();
 </script>
 </body>
