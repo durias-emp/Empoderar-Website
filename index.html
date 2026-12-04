@@ -357,6 +357,27 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit !
 }
 @media (max-width: 900px) and (prefers-reduced-motion: reduce) { .mobile-menu, .mobile-menu-links a, .menu-btn span { transition: none !important; } }
 </style>
+<style>
+/* Logo bands: draggable */
+.logo-marquee-track, .minority-marquee-row { cursor: grab; user-select: none; -webkit-user-select: none; }
+.logo-marquee-track.dragging, .minority-marquee-row.dragging { cursor: grabbing; }
+.logo-marquee-track img, .minority-marquee-row img { -webkit-user-drag: none; pointer-events: none; }
+/* "Visit this site?" box */
+.leave-dialog { margin: auto; border: none; border-radius: 24px; padding: 32px 28px 24px; width: min(380px, calc(100vw - 40px)); background: var(--cream-light); color: var(--brown-dark); text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,0.35); }
+.leave-dialog::backdrop { background: rgba(28,20,12,0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.leave-title { font-family: var(--sans); font-size: 21px; font-weight: 600; margin-bottom: 8px; }
+.leave-text { font-size: 15px; color: var(--brown-light); margin-bottom: 24px; overflow-wrap: anywhere; }
+.leave-actions { display: flex; gap: 10px; }
+.leave-actions button { flex: 1; font-family: var(--sans); font-size: 15px; font-weight: 600; padding: 13px 10px; border-radius: 50px; border: none; cursor: pointer; }
+.leave-no { background: rgba(92,74,53,0.1); color: var(--brown-dark); }
+.leave-no:hover { background: rgba(92,74,53,0.18); }
+.leave-go { background: var(--brown-dark); color: var(--cream-light); }
+.leave-go:hover { background: #000; }
+.leave-actions button:focus-visible { outline: 2px solid var(--brown-mid); outline-offset: 3px; }
+/* Hero sentence: a soft rounded glass panel so it reads over any video */
+.hero p { display: inline-block; padding: 14px 26px; border-radius: 22px; background: rgba(28,20,12,0.26); border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(14px) saturate(150%); -webkit-backdrop-filter: blur(14px) saturate(150%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 8px 30px rgba(0,0,0,0.12); text-shadow: 0 1px 2px rgba(0,0,0,0.3); color: #fff; }
+@media (max-width: 900px) { .hero p { padding: 12px 16px; border-radius: 18px; } }
+</style>
 </head>
 <body>
 <div class="top-bar">
@@ -582,6 +603,12 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit !
   </dialog>
 </section>
 
+<dialog class="leave-dialog" id="leaveDialog" aria-labelledby="leaveTitle">
+  <h3 class="leave-title" id="leaveTitle"></h3>
+  <p class="leave-text"></p>
+  <div class="leave-actions"><button type="button" class="leave-no">Cancelar</button><button type="button" class="leave-go">Visitar sitio</button></div>
+</dialog>
+
 <div class="section-gap"></div>
 
 <section id="contacto">
@@ -766,8 +793,14 @@ document.querySelectorAll('[data-isrc]').forEach(el=>{
 // Logo bands: repeat the logos until one half is wider than the band, then
 // repeat that half once, so the loop never shows an empty end on wide screens.
 (function(){
-  function band(track,wrap,speed){
+  // The bands move on their own and can also be dragged (mouse or finger) or
+  // scrolled sideways on a trackpad. A drag never counts as a click on a logo.
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function band(track,wrap,speed,dir){
     const base=[...track.children];
+    const st={x:0,half:0,hover:false,drag:null,vel:0,hold:0};
+    track.style.animation='none';
     function clone(a){const c=a.cloneNode(true);c.setAttribute('aria-hidden','true');if(c.tagName==='A')c.tabIndex=-1;return c;}
     function build(){
       track.replaceChildren(...base);
@@ -777,8 +810,52 @@ document.querySelectorAll('[data-isrc]').forEach(el=>{
       for(let i=1;i<sets;i++)base.forEach(a=>track.appendChild(clone(a)));
       const half=track.scrollWidth;
       [...track.children].forEach(a=>track.appendChild(clone(a)));
-      track.style.animationDuration=(half/speed)+'s';
+      st.half=half; if(dir>0 && !st.x) st.x=-half/2;
+      paint();
     }
+    function paint(){
+      if(!st.half) return;
+      st.x=((st.x%st.half)-st.half)%st.half;          // always between -half and 0
+      track.style.transform='translate3d('+st.x+'px,0,0)';
+    }
+    let last=0;
+    function tick(now){
+      const dt=last?Math.min(0.05,(now-last)/1000):0; last=now;
+      if(!st.drag){
+        if(Math.abs(st.vel)>5){ st.x+=st.vel*dt; st.vel*=Math.pow(0.04,dt); }   // glide after a flick
+        else { st.vel=0; if(!reduce && !st.hover && now>st.hold) st.x+=dir*speed*dt; }
+        paint();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    if(fine){ track.addEventListener('mouseenter',()=>st.hover=true); track.addEventListener('mouseleave',()=>st.hover=false); }
+    track.style.touchAction='pan-y';
+    track.addEventListener('pointerdown',e=>{
+      if(e.button!==0) return;
+      st.drag={id:e.pointerId,x0:e.clientX,y0:e.clientY,p0:st.x,moved:false,lx:e.clientX,lt:performance.now()}; st.vel=0;
+    });
+    track.addEventListener('pointermove',e=>{
+      const d=st.drag; if(!d||d.id!==e.pointerId) return;
+      const dx=e.clientX-d.x0;
+      if(!d.moved){ if(Math.abs(dx)<6) return; if(Math.abs(e.clientY-d.y0)>Math.abs(dx)){ st.drag=null; return; } d.moved=true; try{track.setPointerCapture(e.pointerId);}catch(_){} track.classList.add('dragging'); }
+      const now=performance.now(), k=now-d.lt;
+      if(k>0) st.vel=0.7*st.vel+0.3*((e.clientX-d.lx)/k*1000);
+      d.lx=e.clientX; d.lt=now; st.x=d.p0+dx; paint();
+    });
+    function end(e){
+      const d=st.drag; if(!d||d.id!==e.pointerId) return;
+      st.drag=null; track.classList.remove('dragging');
+      if(d.moved){ st.hold=performance.now()+1500; track.dataset.dragged='1'; setTimeout(()=>delete track.dataset.dragged,0); }
+      if(performance.now()-d.lt>120) st.vel=0;
+    }
+    track.addEventListener('pointerup',end); track.addEventListener('pointercancel',end);
+    track.addEventListener('click',e=>{ if(track.dataset.dragged){ e.preventDefault(); e.stopPropagation(); } },true);
+    track.addEventListener('dragstart',e=>e.preventDefault());
+    track.addEventListener('wheel',e=>{
+      if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)) return;     // up/down still scrolls the page
+      e.preventDefault(); e.stopPropagation(); st.vel=0; st.x-=e.deltaX; st.hold=performance.now()+1500; paint();
+    },{passive:false});
     let t;
     window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(build,200);});
     window.addEventListener('load',build);
@@ -786,8 +863,31 @@ document.querySelectorAll('[data-isrc]').forEach(el=>{
     build();
   }
   const top=document.querySelector('.logo-marquee-track');
-  if(top)band(top,top.parentElement,22);                 // pixels per second
-  document.querySelectorAll('.minority-marquee-row').forEach(r=>band(r,r.parentElement,36));
+  if(top)band(top,top.parentElement,22,-1);                 // pixels per second
+  document.querySelectorAll('.minority-marquee-row').forEach(r=>band(r,r.parentElement,36,r.classList.contains('right')?1:-1));
+})();
+
+// Logos in the bands ask before opening another site, so a stray tap never takes anyone away.
+(function(){
+  const dlg=document.getElementById('leaveDialog'); if(!dlg||typeof dlg.showModal!=='function') return;
+  const T={es:{t:n=>'¿Visitar '+n+'?',p:h=>'Se abrirá '+h+' en una pestaña nueva.',no:'Cancelar',go:'Visitar sitio'},
+           en:{t:n=>'Visit '+n+'?',p:h=>h+' will open in a new tab.',no:'Cancel',go:'Visit site'}};
+  let href='';
+  document.addEventListener('click',e=>{
+    const a=e.target.closest && e.target.closest('.logo-marquee-track a[href], .minority-marquee-row a[href]');
+    if(!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const L=T[document.documentElement.lang==='en'?'en':'es'], img=a.querySelector('img');
+    href=a.href;
+    dlg.querySelector('.leave-title').textContent=L.t(img?img.alt:new URL(href).hostname);
+    dlg.querySelector('.leave-text').textContent=L.p(new URL(href).hostname.replace(/^www\./,''));
+    dlg.querySelector('.leave-no').textContent=L.no;
+    dlg.querySelector('.leave-go').textContent=L.go;
+    dlg.showModal(); dlg.querySelector('.leave-go').focus();
+  });
+  dlg.querySelector('.leave-no').addEventListener('click',()=>dlg.close());
+  dlg.querySelector('.leave-go').addEventListener('click',()=>{ window.open(href,'_blank','noopener,noreferrer'); dlg.close(); });
+  dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });   // tap outside the box closes it
 })();
 
 // One swipe from the video: a single scroll, swipe or key press moves the whole
@@ -833,11 +933,11 @@ document.querySelectorAll('[data-isrc]').forEach(el=>{
     if(Math.abs(e.deltaY)<1) return;
     handle(e.deltaY>0?1:-1,e);
   },{passive:false});
-  let ty=null;
-  window.addEventListener('touchstart',e=>{ ty=e.touches.length===1?e.touches[0].clientY:null; },{passive:true});
+  let ty=null, tx=0;
+  window.addEventListener('touchstart',e=>{ ty=e.touches.length===1?e.touches[0].clientY:null; tx=ty===null?0:e.touches[0].clientX; },{passive:true});
   window.addEventListener('touchmove',e=>{
     if(ty===null || document.documentElement.classList.contains('menu-open')) return; const dy=ty-e.touches[0].clientY;
-    if(Math.abs(dy)<8) return;
+    if(Math.abs(dy)<8 || Math.abs(tx-e.touches[0].clientX)>Math.abs(dy)) return;   // sideways drags belong to the logo bands
     const dir=dy>0?1:-1;
     if(busy || target(dir)!==null){ e.preventDefault(); if(!busy && performance.now()>=lockUntil && Math.abs(dy)>12){ go(target(dir)); ty=null; } }
   },{passive:false});
