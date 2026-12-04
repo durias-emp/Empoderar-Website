@@ -38,6 +38,16 @@
       "source": "/privacy/",
       "destination": "/privacidad/",
       "permanent": true
+    },
+    {
+      "source": "/transportation",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/transportation/:path*",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }

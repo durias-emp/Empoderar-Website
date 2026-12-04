@@ -4,8 +4,8 @@ Static site (plain HTML, no build step) plus one Vercel function for the contact
 
 ## Pages
 - `index.html`: homepage, Spanish and English (ESP / ENG buttons)
-- `transportation/index.html`: the transport division page
 - `privacidad/index.html`: privacy notice (`/privacy` redirects here, `vercel.json`)
+- The transport page was removed on 2026-12-03; `/transportation` redirects to the homepage (`vercel.json`)
 - `api/contact.js`: the "Solicitar reunión" form, sends email through Google Workspace (nodemailer)
 
 ## Preview
@@ -22,5 +22,5 @@ Static site (plain HTML, no build step) plus one Vercel function for the contact
 
 ## Style
 - Font: Montserrat, served from `fonts/`.
-- Large photos also ship as `.webp` at several widths (`transportation/img/`); add new hero photos the same way.
+- Hero and card videos live in `video/` (AV1 plus H.264 fallback).
 - Keep the Spanish and English texts in step: every visible change goes in both languages.
