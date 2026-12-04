@@ -240,6 +240,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit !
   .team-photo, .team-more .team-photo { width: 124px; height: 124px; }
   .team-lead, .team-more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .team-card { max-width: 100%; }
+  .team-row .team-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .team-photo, .team-more .team-photo { width: min(124px, 32vw); height: min(124px, 32vw); }
   .team-initials, .team-more .team-initials { font-size: 34px; }
   .team-name { font-size: 16px; }
