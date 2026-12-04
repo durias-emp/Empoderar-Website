@@ -176,7 +176,9 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit !
 /* People section: round photos, click a person for their bio */
 #equipo { background: var(--brown-dark); color: var(--cream-light); border-radius: 32px; margin: 0 24px; }
 .team-wrap { max-width: 1100px; margin: 0 auto; }
-.team-head { text-align: center; max-width: 640px; margin: 0 auto 64px; }
+.team-head { text-align: center; max-width: 980px; margin: 0 auto 64px; }
+.team-bird { display: block; width: 86px; height: auto; margin: 26px auto 22px; filter: brightness(0) invert(1); opacity: 0.88; }
+@media (min-width: 901px) { .team-head .section-body { max-width: none; white-space: nowrap; } }
 .team-head .section-title { color: var(--cream-light); }
 .team-head .section-label { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.16); color: rgba(244,239,230,0.8); }
 .team-head .section-body { color: rgba(244,239,230,0.65); margin: 0 auto; }
@@ -206,6 +208,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit !
 .team-dialog-close:hover { background: rgba(92,74,53,0.16); }
 @media (max-width: 900px) {
   .team-head { margin-bottom: 40px; }
+  .team-bird { width: 64px; margin: 20px auto 16px; }
   .team-lead, .team-more { grid-template-columns: repeat(2, 1fr); gap: 28px 12px; }
   .team-more { margin-top: 28px; }
   .team-photo, .team-more .team-photo { width: 124px; height: 124px; }
@@ -411,6 +414,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit !
   <div class="team-wrap">
     <div class="team-head reveal">
       <div class="section-label"><span id="t-lbl_team">Nuestra gente</span></div>
+      <img class="team-bird" src="img/bird.png" alt="" width="86" height="80">
       <h2 class="section-title"><span id="t-team_h2">Las personas detrás de EmpoderarSV</span></h2>
       <p class="section-body"><span id="t-team_sub">Conoce al equipo que impulsa nuestras inversiones y programas en El Salvador.</span></p>
     </div>
