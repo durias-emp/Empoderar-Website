@@ -272,8 +272,8 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit !
   </div>
   <div class="portfolio-grid reveal">
     <div class="portfolio-card dark satstreet-card" data-bgidx="14" style="grid-column:1/-1;"><div class="card-tag"><span id="t-tag_otc">OTC Bitcoin</span></div><h3>Satstreet Inc.</h3><p><span id="t-card_sat_p">Mesa de operaciones OTC de alto volumen con servicio personalizado. Liquidez de estándar oro diseñada para individuos de altísimo patrimonio neto e instituciones calificadas a nivel global.</span></p></div>
-    <div class="portfolio-card warm cielo-card" data-bgidx="16"><div class="card-decoration"></div><div class="card-tag"><span id="t-tag_privaviation">Aviación Privada</span></div><h3>Cielo Norte Aviación</h3><p><span id="t-card_cn_p">Vuelos privados, traslados ejecutivos y tours panorámicos en helicóptero en El Salvador y la región CA-4.</span></p></div>
-    <div class="portfolio-card bitcoin" data-bgidx="17" style="background-size:cover;background-position:center center;"><video class="card-video" autoplay muted loop playsinline preload="metadata" poster="video/tna-poster.jpg" aria-hidden="true" tabindex="-1"><source src="video/tna-720-av1.mp4" type='video/mp4; codecs="av01.0.05M.10"'><source src="video/tna-720.mp4" type="video/mp4"></video><div class="card-decoration"></div><div class="card-tag"><span id="t-tag_comaviation">Aviación Comercial</span></div><h3>True North Airways</h3><p><span id="t-card_tn_p">Operador aéreo canadiense con más de 30 años de trayectoria, casa matriz de Cielo Norte Aviación.</span></p></div>
+    <div class="portfolio-card warm cielo-card" data-bgidx="16"><video class="card-video" muted loop playsinline preload="auto" poster="video/cna-poster.jpg" aria-hidden="true" tabindex="-1"><source src="video/cna-720-av1.mp4" type='video/mp4; codecs="av01.0.04M.10"'><source src="video/cna-720.mp4" type="video/mp4"></video><div class="card-decoration"></div><div class="card-tag"><span id="t-tag_privaviation">Aviación Privada</span></div><h3>Cielo Norte Aviación</h3><p><span id="t-card_cn_p">Vuelos privados, traslados ejecutivos y tours panorámicos en helicóptero en El Salvador y la región CA-4.</span></p></div>
+    <div class="portfolio-card bitcoin" data-bgidx="17" style="background-size:cover;background-position:center center;"><video class="card-video" muted loop playsinline preload="auto" poster="video/tna-poster.jpg" aria-hidden="true" tabindex="-1"><source src="video/tna-720-av1.mp4" type='video/mp4; codecs="av01.0.05M.10"'><source src="video/tna-720.mp4" type="video/mp4"></video><div class="card-decoration"></div><div class="card-tag"><span id="t-tag_comaviation">Aviación Comercial</span></div><h3>True North Airways</h3><p><span id="t-card_tn_p">Operador aéreo canadiense con más de 30 años de trayectoria, casa matriz de Cielo Norte Aviación.</span></p></div>
   </div>
   <div id="prensa" class="reveal" style="margin-top:64px;">
     <div class="portfolio-header" style="margin-bottom:40px; margin-left:0; margin-right:0;">
@@ -634,6 +634,24 @@ document.querySelectorAll('[data-isrc]').forEach(el=>{
     const down=['ArrowDown','PageDown',' ','Spacebar'].includes(e.key)&&!e.shiftKey, up=['ArrowUp','PageUp'].includes(e.key)||(e.key===' '&&e.shiftKey);
     if(down) handle(1,e); else if(up) handle(-1,e);
   });
+})();
+
+// Card videos: still until the pointer is over the card, then they play;
+// on phones (no hover) they play while the card is on screen.
+(function(){
+  const vids=[...document.querySelectorAll('.portfolio-card > .card-video')];
+  if(!vids.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const play=v=>{ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); };
+  if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+    vids.forEach(v=>{
+      const card=v.parentElement;
+      card.addEventListener('mouseenter',()=>play(v));
+      card.addEventListener('mouseleave',()=>v.pause());
+    });
+  } else if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ e.isIntersecting?play(e.target):e.target.pause(); }),{threshold:0.6});
+    vids.forEach(v=>io.observe(v));
+  }
 })();
 
 document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => {
