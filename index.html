@@ -229,6 +229,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit !
 .team-dialog-name { font-family: var(--serif); font-size: 28px; font-weight: 700; margin-bottom: 4px; }
 .team-dialog-role { font-size: 14px; color: var(--brown-mid); margin-bottom: 20px; }
 .team-dialog-bio { font-size: 15px; line-height: 1.7; color: var(--brown-light); text-align: left; }
+.team-dialog-bio p + p { margin-top: 12px; }
 .team-dialog-close { position: absolute; top: 14px; right: 16px; width: 40px; height: 40px; border: none; border-radius: 50%; background: rgba(92,74,53,0.08); color: var(--brown-dark); font-size: 24px; line-height: 1; cursor: pointer; }
 .team-dialog-close:hover { background: rgba(92,74,53,0.16); }
 @media (max-width: 900px) {
@@ -572,7 +573,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit !
     <span class="team-photo team-dialog-photo" aria-hidden="true"><span class="team-initials"></span></span>
     <h3 id="team-dialog-name" class="team-dialog-name"></h3>
     <p class="team-dialog-role"></p>
-    <p class="team-dialog-bio"></p>
+    <div class="team-dialog-bio"></div>
   </dialog>
 </section>
 
@@ -919,7 +920,7 @@ const _T = {
   'team_james_role': ['Cofundador', 'Co-founder'],
   'team_james_bio':  ['Biografía próximamente.', 'Bio coming soon.'],
   'team_george_role': ['Cofundador', 'Co-founder'],
-  'team_george_bio':  ['Biografía próximamente.', 'Bio coming soon.'],
+  'team_george_bio':  ['<p>George McBride es un ejecutivo de negocios e inversionista canadiense enfocado en la inversión extranjera directa, las alianzas estratégicas y el desarrollo de negocios en El Salvador.</p><p>Como Director General de Satstreet SV, George ha liderado la expansión de la empresa en América Latina, cultivando relaciones con los sectores público y privado.</p><p>A través de EmpoderarSV, aprovecha su red internacional de inversionistas, emprendedores y socios institucionales para atraer capital extranjero e impulsar oportunidades de inversión estratégica en energía, infraestructura, tecnología y servicios financieros. George está comprometido con contribuir a la transformación económica de El Salvador y a consolidar al país como un destino de primer nivel para la inversión internacional y la innovación.</p>', '<p>George McBride is a Canadian business executive and investor focused on foreign direct investment, strategic partnerships, and business development in El Salvador.</p><p>As Managing Director of Satstreet SV, George has spearheaded the company’s expansion into Latin America, cultivating relationships across the public and private sectors.</p><p>Through EmpoderarSV, he leverages his international network of investors, entrepreneurs, and institutional partners to attract foreign capital and advance strategic investment opportunities across energy, infrastructure, technology, and financial services. George is committed to contributing to El Salvador’s economic transformation and establishing the country as a premier destination for international investment and innovation.</p>'],
   'team_kelly_role': ['CEO', 'CEO'],
   'team_kelly_bio':  ['Biografía próximamente.', 'Bio coming soon.'],
   'team_diego_role': ['Desarrollo de negocios', 'Business Development'],
