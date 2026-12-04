@@ -139,7 +139,7 @@
 .field-error.show { display: block; }
 
 /* Hero video: San Salvador from the air, full screen, no layer over it */
-.hero { position: relative; overflow: hidden; isolation: isolate; margin: 0 0 24px; border-radius: 0; width: 100%; min-height: 100vh; min-height: 100lvh; justify-content: center; padding: 128px 48px 168px; background: var(--brown-dark) url(video/hero-poster.jpg) center / cover no-repeat; }
+.hero { position: relative; overflow: hidden; isolation: isolate; margin: 0 0 24px; border-radius: 0; width: 100%; min-height: 100vh; min-height: 100lvh; justify-content: center; padding: 128px 48px 204px; background: var(--brown-dark) url(video/hero-poster.jpg) center / cover no-repeat; }
 .top-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 20; }
 .site-logo img { filter: brightness(0) invert(1) !important; }
 /* below the first screen the video fades softly into the cream page instead of ending in a hard line */
@@ -158,17 +158,17 @@
 @media (max-width: 900px) {
   /* the menu pill scrolls with the page here: keep it under the logo and slide the video up behind both */
   #navbar { margin-top: 78px; }
-  .hero { margin: -132px 0 16px; min-height: calc(100vh + 132px); min-height: calc(100lvh + 132px); padding: 170px 20px 128px; }
+  .hero { margin: -132px 0 16px; min-height: calc(100vh + 132px); min-height: calc(100lvh + 132px); padding: 170px 20px 152px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
 /* Partner logos ride on the video, at the bottom of the first screen, in the same dark glass as the menu */
-.hero .logo-marquee-wrap { position: absolute; left: 0; right: 0; border-radius: 0 !important; border-left: 0 !important; border-right: 0 !important; border-bottom: 0 !important; bottom: 0; margin: 0; padding: 26px 0; z-index: 2; background: linear-gradient(135deg, rgba(28,20,12,0.34), rgba(28,20,12,0.2)); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 0 rgba(255,255,255,0.1), 0 8px 32px rgba(0,0,0,0.18); }
+.hero .logo-marquee-wrap { position: absolute; left: 0; right: 0; border-radius: 0 !important; border-left: 0 !important; border-right: 0 !important; bottom: 36px; margin: 0; padding: 26px 0; z-index: 2; background: linear-gradient(135deg, rgba(28,20,12,0.34), rgba(28,20,12,0.2)); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(6px) saturate(150%); -webkit-backdrop-filter: blur(6px) saturate(150%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 0 rgba(255,255,255,0.1), 0 8px 32px rgba(0,0,0,0.18); }
 .hero .logo-marquee-wrap::before, .hero .logo-marquee-wrap::after { display: none; }
 .logo-marquee-fade { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 80px, #000 calc(100% - 80px), transparent); mask-image: linear-gradient(to right, transparent, #000 80px, #000 calc(100% - 80px), transparent); }
 .hero .logo-marquee-track img { filter: brightness(0) invert(1) drop-shadow(0 1px 2px rgba(0,0,0,0.3)); opacity: 0.88; }
 .hero .logo-marquee-track img:hover, .hero .logo-marquee-track a:focus-visible img { opacity: 1; }
 .hero .logo-marquee-track a:focus-visible { outline-color: #fff; }
-@media (max-width: 900px) { .hero .logo-marquee-wrap { padding: 20px 0; } }
+@media (max-width: 900px) { .hero .logo-marquee-wrap { bottom: 24px; padding: 20px 0; } }
 /* Glass over the video: language switch always, menu pill while it sits over the video */
 .lang-toggle, nav#navbar.on-video { background: linear-gradient(135deg, rgba(28,20,12,0.34), rgba(28,20,12,0.2)); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 0 rgba(255,255,255,0.1), 0 8px 32px rgba(0,0,0,0.18); }
 .lang-toggle button, nav#navbar.on-video .nav-links a { color: rgba(255,255,255,0.9); text-shadow: 0 1px 2px rgba(0,0,0,0.25); }
