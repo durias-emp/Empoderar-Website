@@ -569,13 +569,13 @@ document.querySelectorAll('[data-isrc]').forEach(el=>{
   let busy=false, lockUntil=0;
   function stop(){ const pad=window.innerWidth<=900 ? 6 : 16; return Math.max(0, next.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight+pad:0)-(window.innerWidth<=900?10:0)); }
   function go(y){
-    busy=true; const from=scrollY, d=y-from, t0=performance.now(), dur=reduce?0:750;
+    busy=true; const from=scrollY, d=y-from, t0=performance.now(), dur=reduce?0:1100;
     function step(now){
-      const k=dur?Math.min(1,(now-t0)/dur):1, e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+      const k=dur?Math.min(1,(now-t0)/dur):1, e=1-Math.pow(1-k,4);
       window.scrollTo({top:from+d*e, behavior:'instant'});
-      if(k<1) requestAnimationFrame(step); else { busy=false; lockUntil=performance.now()+500; }
+      if(k<1) requestAnimationFrame(step); else { busy=false; lockUntil=performance.now()+650; }
     }
-    requestAnimationFrame(step);
+    step(performance.now());
   }
   // which way to jump for a move in direction dir (1 down, -1 up), or null to scroll normally
   function target(dir){
@@ -596,7 +596,7 @@ document.querySelectorAll('[data-isrc]').forEach(el=>{
     if(ty===null) return; const dy=ty-e.touches[0].clientY;
     if(Math.abs(dy)<8) return;
     const dir=dy>0?1:-1;
-    if(busy || target(dir)!==null){ e.preventDefault(); if(!busy && performance.now()>=lockUntil && Math.abs(dy)>24){ go(target(dir)); ty=null; } }
+    if(busy || target(dir)!==null){ e.preventDefault(); if(!busy && performance.now()>=lockUntil && Math.abs(dy)>12){ go(target(dir)); ty=null; } }
   },{passive:false});
   window.addEventListener('keydown',e=>{
     if(e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
