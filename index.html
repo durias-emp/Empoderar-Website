@@ -566,14 +566,15 @@ document.querySelectorAll('[data-isrc]').forEach(el=>{
   if(!next) return;
   const nav=document.getElementById('navbar');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let busy=false, lockUntil=0;
+  const root=document.documentElement;
+  let busy=false, lockUntil=0, held=false, lastWheel=0;
   function stop(){ const pad=window.innerWidth<=900 ? 6 : 16; return Math.max(0, next.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight+pad:0)-(window.innerWidth<=900?10:0)); }
   function go(y){
-    busy=true; const from=scrollY, d=y-from, t0=performance.now(), dur=reduce?0:1100;
+    busy=true; held=true; root.style.scrollBehavior='auto'; const from=scrollY, d=y-from, t0=performance.now(), dur=reduce?0:1100;
     function step(now){
       const k=dur?Math.min(1,(now-t0)/dur):1, e=1-Math.pow(1-k,4);
-      window.scrollTo({top:from+d*e, behavior:'instant'});
-      if(k<1) requestAnimationFrame(step); else { busy=false; lockUntil=performance.now()+650; }
+      window.scrollTo(0, Math.round(from+d*e));
+      if(k<1) requestAnimationFrame(step); else { busy=false; root.style.scrollBehavior=''; lockUntil=performance.now()+250; }
     }
     step(performance.now());
   }
@@ -589,7 +590,16 @@ document.querySelectorAll('[data-isrc]').forEach(el=>{
     const t=target(dir); if(t===null) return;
     e.preventDefault(); go(t);
   }
-  window.addEventListener('wheel',e=>{ if(e.ctrlKey||Math.abs(e.deltaY)<2) return; handle(e.deltaY>0?1:-1,e); },{passive:false});
+  // A trackpad flick keeps sending scroll events for a second or more after the
+  // fingers leave: swallow that whole flick so the page lands and stays put.
+  window.addEventListener('wheel',e=>{
+    if(e.ctrlKey) return;
+    const now=performance.now(), gap=now-lastWheel; lastWheel=now;
+    if(busy || (held && gap<240)){ e.preventDefault(); return; }
+    held=false;
+    if(Math.abs(e.deltaY)<1) return;
+    handle(e.deltaY>0?1:-1,e);
+  },{passive:false});
   let ty=null;
   window.addEventListener('touchstart',e=>{ ty=e.touches.length===1?e.touches[0].clientY:null; },{passive:true});
   window.addEventListener('touchmove',e=>{
