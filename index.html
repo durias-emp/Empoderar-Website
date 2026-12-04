@@ -557,6 +557,54 @@ document.querySelectorAll('[data-isrc]').forEach(el=>{
   document.querySelectorAll('.minority-marquee-row').forEach(r=>band(r,r.parentElement,36));
 })();
 
+// One swipe from the video: a single scroll, swipe or key press moves the whole
+// screen to the next section (and back up), like short-format video.
+(function(){
+  const hero=document.querySelector('.hero'); if(!hero) return;
+  let next=hero.nextElementSibling;
+  while(next && (!next.offsetHeight || next.tagName==='SCRIPT' || next.classList.contains('section-gap'))) next=next.nextElementSibling;
+  if(!next) return;
+  const nav=document.getElementById('navbar');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let busy=false, lockUntil=0;
+  function stop(){ const pad=window.innerWidth<=900 ? 6 : 16; return Math.max(0, next.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight+pad:0)-(window.innerWidth<=900?10:0)); }
+  function go(y){
+    busy=true; const from=scrollY, d=y-from, t0=performance.now(), dur=reduce?0:750;
+    function step(now){
+      const k=dur?Math.min(1,(now-t0)/dur):1, e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+      window.scrollTo({top:from+d*e, behavior:'instant'});
+      if(k<1) requestAnimationFrame(step); else { busy=false; lockUntil=performance.now()+500; }
+    }
+    requestAnimationFrame(step);
+  }
+  // which way to jump for a move in direction dir (1 down, -1 up), or null to scroll normally
+  function target(dir){
+    const y=scrollY, T=stop();
+    if(dir>0 && y<T-4) return T;
+    if(dir<0 && y>0 && y<=T+4) return 0;
+    return null;
+  }
+  function handle(dir,e){
+    if(busy || performance.now()<lockUntil){ if(target(dir)!==null||busy){ e.preventDefault(); } return; }
+    const t=target(dir); if(t===null) return;
+    e.preventDefault(); go(t);
+  }
+  window.addEventListener('wheel',e=>{ if(e.ctrlKey||Math.abs(e.deltaY)<2) return; handle(e.deltaY>0?1:-1,e); },{passive:false});
+  let ty=null;
+  window.addEventListener('touchstart',e=>{ ty=e.touches.length===1?e.touches[0].clientY:null; },{passive:true});
+  window.addEventListener('touchmove',e=>{
+    if(ty===null) return; const dy=ty-e.touches[0].clientY;
+    if(Math.abs(dy)<8) return;
+    const dir=dy>0?1:-1;
+    if(busy || target(dir)!==null){ e.preventDefault(); if(!busy && performance.now()>=lockUntil && Math.abs(dy)>24){ go(target(dir)); ty=null; } }
+  },{passive:false});
+  window.addEventListener('keydown',e=>{
+    if(e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+    const down=['ArrowDown','PageDown',' ','Spacebar'].includes(e.key)&&!e.shiftKey, up=['ArrowUp','PageUp'].includes(e.key)||(e.key===' '&&e.shiftKey);
+    if(down) handle(1,e); else if(up) handle(-1,e);
+  });
+})();
+
 document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => {
   link.addEventListener('click', function(e) {
     e.preventDefault();
