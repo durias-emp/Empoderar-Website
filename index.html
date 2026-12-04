@@ -165,6 +165,10 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit !
   .hero { margin: -132px 0 16px; min-height: calc(100vh + 132px); min-height: calc(100lvh + 132px); padding: 170px 20px 152px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
+/* Bitcoin-ecosystem logo rows run the full width of the screen, so they never seem to end */
+#inversiones .minority-marquee-wrap { margin-left: -48px; margin-right: -48px; }
+#inversiones .minority-marquee-wrap::before, #inversiones .minority-marquee-wrap::after { width: 64px; }
+@media (max-width: 900px) { #inversiones .minority-marquee-wrap { margin-left: -16px; margin-right: -16px; } #inversiones .minority-marquee-wrap::before, #inversiones .minority-marquee-wrap::after { width: 32px; } }
 /* Hero text carries more weight: bigger title, text, badge and buttons */
 .hero h1 { font-size: clamp(48px, 6.2vw, 92px); max-width: 1120px; line-height: 1.04; margin-bottom: 28px; }
 .hero p { font-size: clamp(17px, 1.45vw, 22px); max-width: 760px; margin-bottom: 44px; }
@@ -563,7 +567,7 @@ document.querySelectorAll('[data-isrc]').forEach(el=>{
       track.replaceChildren(...base);
       const setWidth=track.scrollWidth;
       if(!setWidth)return;
-      const sets=Math.max(1,Math.ceil(wrap.clientWidth/setWidth));
+      const sets=Math.max(1,Math.ceil((wrap.clientWidth+240)/setWidth));  // a margin so no edge ever shows
       for(let i=1;i<sets;i++)base.forEach(a=>track.appendChild(clone(a)));
       const half=track.scrollWidth;
       [...track.children].forEach(a=>track.appendChild(clone(a)));
@@ -572,6 +576,7 @@ document.querySelectorAll('[data-isrc]').forEach(el=>{
     let t;
     window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(build,200);});
     window.addEventListener('load',build);
+    track.querySelectorAll('img').forEach(i=>{ if(!i.complete) i.addEventListener('load',()=>{clearTimeout(t);t=setTimeout(build,100);},{once:true}); });
     build();
   }
   const top=document.querySelector('.logo-marquee-track');
