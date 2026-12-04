@@ -179,7 +179,24 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit !
 /* John's quote with his photo */
 .credo-block.has-photo { display: flex; align-items: center; gap: 24px; }
 .credo-photo { flex-shrink: 0; width: 92px; height: 92px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px rgba(250,247,242,0.16), 0 10px 28px rgba(0,0,0,0.3); }
-@media (max-width: 600px) { .credo-block.has-photo { flex-direction: column; align-items: flex-start; gap: 18px; } .credo-photo { width: 80px; height: 80px; } }
+/* Nosotros on phones: photo first, tighter text, John's photo beside his name */
+@media (max-width: 900px) {
+  #nosotros .about-photo { order: -1; }
+  #nosotros .about-photo img { aspect-ratio: 5/4; object-position: 60% center; border-radius: 18px; }
+}
+@media (max-width: 600px) {
+  #nosotros { padding-top: 16px; padding-bottom: 40px; }
+  #nosotros .about-grid { gap: 26px; }
+  #nosotros .section-title { margin-bottom: 18px; }
+  #nosotros .section-body { font-size: 16px; line-height: 1.65; }
+  #nosotros .section-body[style] { margin-bottom: 14px !important; }
+  #nosotros .credo-block { margin-top: 28px; padding: 24px 22px; border-radius: 18px; }
+  .credo-block.has-photo { display: grid; grid-template-columns: 52px 1fr; grid-template-areas: "q q" "p c"; column-gap: 14px; row-gap: 18px; align-items: center; }
+  .credo-block.has-photo .credo-text { display: contents; }
+  .credo-block.has-photo blockquote { grid-area: q; margin: 0; }
+  .credo-block.has-photo cite { grid-area: c; }
+  .credo-photo { grid-area: p; width: 52px; height: 52px; }
+}
 /* People section: round photos, click a person for their bio */
 #equipo { background: var(--brown-dark); color: var(--cream-light); border-radius: 32px; margin: 0 24px; }
 .team-wrap { max-width: 1100px; margin: 0 auto; }
