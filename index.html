@@ -130,6 +130,7 @@ a.minority-card:focus-visible { outline: 2px solid var(--brown-mid); outline-off
    so cover only trims top/bottom. On phones the card is narrower than the photo, where
    cover would cut the people at the edges, so the full width is shown on top instead. */
 .portfolio-card.satstreet-card { background-size: cover; background-position: center 8%; background-repeat: no-repeat; }
+.portfolio-card.satstreet-card { background-image: url(img/satstreet-card.jpg) !important; } /* sharper 2x version of the photo */
 .portfolio-card.cielo-card { background-size: cover; background-position: center 45%; background-repeat: no-repeat; }
 @media (max-width: 480px) {
   .portfolio-card.satstreet-card, .portfolio-card.cielo-card { background-size: 100% auto; background-position: center top; background-color: var(--brown-dark); }
