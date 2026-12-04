@@ -2,6 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script>/* Language: the visitor's own choice if they made one, otherwise their browser's language (Spanish -> ESP, anything else -> ENG). Search engines keep the Spanish page. */
+(function(){try{var h=document.documentElement,s=localStorage.getItem("esv-lang"),p=(navigator.languages&&navigator.languages[0])||navigator.language||"es",bot=/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent),l=s||(bot||/^es\b/i.test(p)?"es":"en");window.__esvLang=l;if(l==="en"){h.lang="en";h.classList.add("esv-wait");setTimeout(function(){h.classList.remove("esv-wait")},2500);}}catch(e){}})();</script>
+<style>html.esv-wait body{visibility:hidden}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EmpoderarSV</title>
 <link rel="icon" type="image/png" href="favicon empoderar.png">
@@ -1028,8 +1031,13 @@ function setLang(lang) {
 
 
 (function() {
-  const saved = localStorage.getItem('esv-lang') || 'es';
-  if (saved === 'en') setLang('en');
+  const saved = localStorage.getItem('esv-lang');
+  const lang = saved || window.__esvLang || 'es';
+  if (lang === 'en') {
+    setLang('en');
+    if (!saved) localStorage.removeItem('esv-lang'); // only a click on ESP / ENG is remembered
+  }
+  document.documentElement.classList.remove('esv-wait');
 })();
 </script>
 <script>
